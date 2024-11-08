@@ -24,3 +24,4 @@ To see what modules you currently have loaded run:
 To search for modules use the "module spider program-name" command like:
 
 ```[abol@katahdin ~]$ module spider namd```
+![connect_penobscot8](https://github.com/user-attachments/assets/b1c9e4b4-4fb2-469c-8b20-60a88878d443)
