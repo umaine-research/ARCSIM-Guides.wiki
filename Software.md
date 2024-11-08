@@ -10,7 +10,7 @@ Most software on the HPC systems is managed by the LMod Environment Module syste
 
 **HDF, NetCDF, NCL, NCO, GDAL, Gizmo, Quantum-Espresso, Singularity**
 
-\* indicates that this software is licensed to a specific group. Please check for availability.
+\* _indicates that this software is licensed to a specific group. Please check for availability._
 
 
 To see exactly what is installed, and what versions of each package, run the command:
