@@ -12,3 +12,10 @@ Most software on the HPC systems is managed by the LMod Environment Module syste
 
 ~ indicates that this software is licensed to a specific group. Please check for availability.
 
+To see exactly what is installed, and what versions of each package, run the command:
+
+```module avail```
+
+To see what modules you currently have loaded run:
+
+```module list```
