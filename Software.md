@@ -4,7 +4,7 @@ Most software on the HPC systems is managed by the LMod Environment Module syste
 
 **Anaconda Python, R, Matlab~, go, Gnu Compilers, Intel Compilers, Java**
 
-**ANSYS~, NAMD, Gromacs, LAMMPS, VASP~, Abacus~, Gaussian~, OpenFOAM, Genoa, Genesis**
+**ANSYS\* , NAMD, Gromacs, LAMMPS, VASP~, Abacus~, Gaussian~, OpenFOAM, Genoa, Genesis**
 
 **Many Bioinformatics tools, Telemac, Tensorflow, PyTorch, Scuff-EM,**
 
