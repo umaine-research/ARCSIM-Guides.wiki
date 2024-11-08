@@ -11,6 +11,6 @@ and you can login to it with your maine.edu credentials (what you use for your e
 # Connecting and Logging In
 To access the OnDemand portal, open your web browser and point it to the address below.
 
-https://login1.acg.maine.edu
+```https://login1.acg.maine.edu```
 
-Log in with your UMS IT username and password, the same credentials you use to log in to your @maine.edu email account. If you need help with access, email [acg.support@maine.edu](mailto:acg.support@maine.edu). If you haven't used ACG HPC resources before, you'll need to [register](https://acg.maine.edu/request-acg-services). Once logged in, your ACG HPC account username will be shown in the top right of the navigation bar.
+Log in with your UMS IT username and password, the same credentials you use to log in to your @maine.edu email account. If you need help with access, email [um.arcsim@maine.edu](mailto:um.arcsim@maine.edu). Once logged in, your HPC account username will be shown in the top right of the navigation bar.
