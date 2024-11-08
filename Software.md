@@ -25,3 +25,8 @@ To search for modules use the "module spider program-name" command like:
 
 ```[abol@katahdin ~]$ module spider namd```
 ![connect_penobscot8](https://github.com/user-attachments/assets/b1c9e4b4-4fb2-469c-8b20-60a88878d443)
+
+Once you have found a module that you would like to use, you can load it into your environment with the "module load ..." command. For instance: 
+
+```module load namd/2.11-gpu```
+
