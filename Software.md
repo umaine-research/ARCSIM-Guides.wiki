@@ -23,29 +23,4 @@ To see what modules you currently have loaded run:
 
 To search for modules use the "module spider program-name" command like:
 
-[black.bear@katahdin ~]$ module spider namd
-
-----------------------------------------------------------------------------------------------------
-
-  namd:
-
-----------------------------------------------------------------------------------------------------
-
-     Versions:
-
-        namd/2.9-gpu
-
-        namd/2.9
-
-        namd/2.11-gpu
-
-        namd/2.11
-
-----------------------------------------------------------------------------------------------------
-
-  For detailed information about a specific "namd" module (including how to load the modules) use the module's full name.
-
-  For example:
-
-     $ module spider namd/2.9-gpu
------------------------------------------------------------------------------------------------------
+```[abol@katahdin ~]$ module spider namd```
