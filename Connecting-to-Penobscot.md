@@ -10,7 +10,7 @@ and you can login to it with your maine.edu credentials (what you use for your e
 
 # Connecting and Logging In
 To access the OnDemand portal, open your web browser and point it to the address below.
-Your Home Directory for the Files app is the root directory of your ACG HPC account storage, i.e., where you are when you first log in to Katahdin or Penobscot/Login1 via SSH. 
+Your Home Directory for the Files app is the root directory of your HPC account storage, i.e., where you are when you first log in to Katahdin or Penobscot/Login1 via SSH. 
 
 ```https://login1.acg.maine.edu```
 
