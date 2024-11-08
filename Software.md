@@ -2,10 +2,10 @@
 
 Most software on the HPC systems is managed by the LMod Environment Module system.  Since there are many software packages available for use, and especially since there are a number of versions of some of these packages, it is not feasible to make all of the software accessible at once. With Environment Modules, it is easy to manage which version of each package that you want to use. Since software is added all the time, and since new versions are updated periodically, a complete list won't be given here, but some of them packages that are on the system are:
 
-**Anaconda Python, R, Matlab*, go, Gnu Compilers, Intel Compilers, Java**
-**ANSYS*, NAMD, Gromacs, LAMMPS, VASP*, Abacus*, Gaussian*, OpenFOAM, Genoa, Genesis**
+**Anaconda Python, R, Matlab~, go, Gnu Compilers, Intel Compilers, Java**
+**ANSYS~, NAMD, Gromacs, LAMMPS, VASP~, Abacus~, Gaussian~, OpenFOAM, Genoa, Genesis**
 **Many Bioinformatics tools, Telemac, Tensorflow, PyTorch, Scuff-EM,**
 **HDF, NetCDF, NCL, NCO, GDAL, Gizmo, Quantum-Espresso, Singularity**
 
-* indicates that this software is licensed to a specific group. Please check for availability.
+~ indicates that this software is licensed to a specific group. Please check for availability.
 
