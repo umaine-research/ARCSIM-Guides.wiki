@@ -12,6 +12,7 @@ Most software on the HPC systems is managed by the LMod Environment Module syste
 
 ~ indicates that this software is licensed to a specific group. Please check for availability.
 
+
 To see exactly what is installed, and what versions of each package, run the command:
 
 ```module avail```
@@ -19,3 +20,33 @@ To see exactly what is installed, and what versions of each package, run the com
 To see what modules you currently have loaded run:
 
 ```module list```
+
+To search for modules use the "module spider program-name" command like:
+
+
+```[black.bear@katahdin ~]$ module spider namd
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  namd:
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+     Versions:
+
+        namd/2.9-gpu
+
+        namd/2.9
+
+        namd/2.11-gpu
+
+        namd/2.11
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  For detailed information about a specific "namd" module (including how to load the modules) use the module's full name.
+
+  For example:
+
+     $ module spider namd/2.9-gpu
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------```
