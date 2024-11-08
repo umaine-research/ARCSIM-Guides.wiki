@@ -16,7 +16,7 @@ Your Home Directory for the Files app is the root directory of your HPC account 
 
 Log in with your UMS IT username and password, the same credentials you use to log in to your @maine.edu email account. If you need help with access, email [um.arcsim@maine.edu](mailto:um.arcsim@maine.edu). Once logged in, your HPC account username will be shown in the top right of the navigation bar.
 
-![connect_penobscot1](https://github.com/user-attachments/assets/a1080fba-0f1b-48e7-b933-bf298919e038)
+> ![connect_penobscot1](https://github.com/user-attachments/assets/a1080fba-0f1b-48e7-b933-bf298919e038)
 
 # Uploading and Downloading Files
 Open OnDemand includes a file manager app with an easy, point-and-click user interface for common actions like moving, copying, renaming, uploading, downloading and deleting files. It also includes a simple text editor. Select Files | Home Directory from the top navigation menu to launch the Files app.
