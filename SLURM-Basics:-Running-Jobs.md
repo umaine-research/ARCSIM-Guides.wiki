@@ -2,7 +2,7 @@
 The HPC clusters use the SLURM Resource Manager and Scheduler. Below is some basic information.
 
 # Slurm Basics
-One way to submit jobs is to create a SLURM script that you submit to SLURM with the "sbatch" command. Here is a sample Job script:
+One way to submit jobs is to create a SLURM script that you submit to SLURM with the **sbatch** command. Here is a sample Job script:
 
 `#!/bin/bash`
 
@@ -212,5 +212,13 @@ epyc-hm: these four nodes have AMD EPYC3 CPUs, 32 cores each node and with 1 TB 
 gpu: Penobscot only. Five NVIDIA nodes with a variety of GPUs and up to 1 TB of RAM/
 
 
-The list of partitions, along with the current state of the nodes in the partitions can be retrieved with the "sinfo" command. For instance:
+The list of partitions, along with the current state of the nodes in the partitions can be retrieved with the **sinfo** command. 
+
+# Interactive Jobs
+
+In general, you submit jobs to SLURM and the job gets sent to a node or set of nodes and it runs in the background. That is, after you submit the job, you are returned to the shell prompt and you can continue on with what you are doing. Occasionally, you might find that you want to interact with the job, directly on the node that it is running. You can do this by using the srun command like:
+
+`srun --partition=epyc --ntasks=1 --cpus-per-task=4 --mem=64gb --gres=gpu:1 --time=10:00:00 --pty /bin/bash`
+
+This job is asking to run a job in the epyc partition with 4 CPU cores, one GPU and 64 GB of RAM for 10 hours. Once the resources are available, the terminal will be logged into the node that is running the job and you will be at a prompt. From there, you can run commands. This is particularly helpful when you want to use the nvcc command on a GPU node to compile with CUDA.
 
