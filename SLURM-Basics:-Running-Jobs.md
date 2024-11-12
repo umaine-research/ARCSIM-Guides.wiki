@@ -147,68 +147,14 @@ This command mimics the same command name in the Moab scheduler that we used to 
 
    `OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)`
 
-   `Command=/home/abol/pi_MPI/go.slurm`
+   `Command=/home/backbear/pi_MPI/go.slurm`
 
-   `WorkDir=/home/abol/pi_MPI`
+   `WorkDir=/blackbear/abol/pi_MPI`
 
-   `StdErr=/home/abol/pi_MPI/parallel_pi_962658.log`
-
-   `StdIn=/dev/null`
-
-   `StdOut=/home/abol/pi_MPI/parallel_pi_962658.log`
-
-   `Power=`ol(1028) GroupId=abol(1003) MCS_label=N/A`
-
-   `Priority=10010 Nice=0 Account=(null) QOS=normal`
-
-   `JobState=RUNNING Reason=None Dependency=(null)`
-
-   `Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0`
-
-   `DerivedExitCode=2:0`
-
-   `RunTime=00:00:10 TimeLimit=00:05:00 TimeMin=N/A`
-
-   `SubmitTime=2022-09-14T12:29:08 EligibleTime=2022-09-14T12:29:08`
-
-   `AccrueTime=2022-09-14T12:29:08`
-
-   `StartTime=2022-09-14T12:29:08 EndTime=2022-09-14T12:34:08 Deadline=N/A`
-
-   `PreemptTime=None SuspendTime=None SecsPreSuspend=0`
-
-   `LastSchedEval=2022-09-14T12:29:08`
-
-   `Partition=haswell AllocNode:Sid=katahdin:9998`
-
-   `ReqNodeList=(null) ExcNodeList=(null)`
-
-   `NodeList=node-[140-141]`
-
-   `BatchHost=node-140`
-
-   `NumNodes=2 NumCPUs=8 NumTasks=8 CPUs/Task=1 ReqB:S:C:T=0:0:*:*`
-
-   `TRES=cpu=8,mem=2G,node=2,billing=8`
-
-   `Socks/Node=* NtasksPerN:B:S:C=4:0:*:* CoreSpec=*`
-
-   `Nodes=node-[140-141] CPU_IDs=16-19 Mem=0 GRES_IDX=`
-
-   `MinCPUsNode=4 MinMemoryNode=1G MinTmpDiskNode=0`
-
-   `Features=(null) DelayBoot=00:00:00`
-
-   `OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)`
-
-   `Command=/home/abol/pi_MPI/go.slurm`
-
-   `WorkDir=/home/abol/pi_MPI`
-
-   `StdErr=/home/abol/pi_MPI/parallel_pi_962658.log`
+   `StdErr=/blackbear/abol/pi_MPI/parallel_pi_962658.log`
 
    `StdIn=/dev/null`
 
-   `StdOut=/home/abol/pi_MPI/parallel_pi_962658.log`
+   `StdOut=/home/blackbear/pi_MPI/parallel_pi_962658.log`
 
    `Power=`
