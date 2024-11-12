@@ -94,6 +94,42 @@ To find out what options there are for these programs run:
 
 `[blackbear@penobscot ~]$ telemac2d.py --help`
 
+In setting up how these parameters are translated to SLURM, some of the descriptions were found to be misleading. Here is an example of what worked for the configuration file:
 
+`mpi_hosts:   penobscot`
+
+`mpi_cmdexec: srun <exename>`
+
+`#`
+
+`par_cmdexec:   <config>/partel  < PARTEL.PAR >> <partel.log>`
+
+`#`
+
+`hpc_stdin: #!/bin/bash -l`
+
+   `#SBATCH --output=<sortiefile>`
+
+   `#SBATCH --error=<exename>.err`
+
+   `#SBATCH --job-name=<jobname>`
+
+   `#SBATCH --partition=<queue>`
+
+   `#SBATCH --nodes=<nctile>`
+
+   `#SBATCH --ntasks-per-node=<ncnode>`
+
+   `#SBATCH --mincpus=<ncnode>`
+
+   `#SBATCH --time=<walltime>`
+
+   `#SBATCH --mem=59gb`
+
+   `module load telemac/v7 anaconda2`
+
+   `<mpi_cmdexec>`
+
+   `exit`
 
 
