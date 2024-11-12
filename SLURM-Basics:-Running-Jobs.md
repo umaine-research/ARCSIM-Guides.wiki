@@ -4,7 +4,7 @@ The HPC clusters use the SLURM Resource Manager and Scheduler. Below is some bas
 # Slurm Basics
 One way to submit jobs is to create a SLURM script that you submit to SLURM with the "sbatch" command. Here is a sample Job script:
 
-` \#!/bin/bash`
+`\ #!/bin/bash`
 
 \#SBATCH --job-name=my_job_name\# Job name
 
