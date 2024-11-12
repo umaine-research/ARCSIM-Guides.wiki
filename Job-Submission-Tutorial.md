@@ -36,11 +36,11 @@ In order to compile the source code and create the binary file, both a Fortran c
 
 `make -k any`
 
-`make[1]: Entering directory `/home/abol/pi_MPI'`
+`make[1]: Entering directory `\/home/abol/pi_MPI'`
 
 `mpif77 -o pi_MPI pi_MPI.f`
 
-`make[1]: Leaving directory `/home/abol/pi_MPI'`
+`make[1]: Leaving directory `\/home/abol/pi_MPI'`
 
 
 `[abol@katahdin pi_MPI]$ ls -l`
