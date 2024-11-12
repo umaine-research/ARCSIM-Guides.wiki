@@ -76,5 +76,24 @@ Then check the module list again. You should see:
 
   `2) prun/1.3    4) legacy/1.0   6) mvapich2-intel/intel-2.2   8) anaconda2/5.3.1`
 
+The telemac/v7 module is there but also the anaconda2/5.3.1 module has been added. You can also see that the version of the MVAPICH2 module has changed from mvapich2/2.3.2 to mvapich2-intel/intel-2.2. In addition, the intel/2017.1.132 compiler module has been added as well as a module called legacy/1.0. The gnu8/8.3.0 module is still loaded because the Intel compilers require it.
+
+Telemac is different than most programs that are run on the cluster in that in order to submit a job you just run a Telemac command rather than needing to create a job script to submit. The general Telemac commands for running models are:
+
+* telemac1d.py
+
+* telemac2d.py
+
+* telemac3d.py
+
+A typical command to submit a job would be something like:
+
+`telemac2d.py t2d_gouttedo.cas --nctile=10 --ncnode=6 --walltime="10:00:00" --queue="haswell" --jobname="2d-test"`
+
+To find out what options there are for these programs run:
+
+`[blackbear@penobscot ~]$ telemac2d.py --help`
+
+
 
 
