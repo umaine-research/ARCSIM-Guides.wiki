@@ -195,7 +195,7 @@ for instance:
 
 **tail -f:** Since you are logged into Katahdin and your job is running Checking output files
 
-# Partitions:
+# Partitions
 
 In Slurm, the term "Partition" refers to a set of nodes. Other Resource Managers refer to these as Queues. Currently, the list of partitions on the Penobscot cluster is:
 
