@@ -40,3 +40,52 @@ This would be for (for example) an MPI job running with 8 processes.
 
 **sbatch:** Command to submit a job:
 
+`sbatch script-name`
+
+The email directives are optional. 
+
+**squeue:** Command to Check all jobs in the queue:
+
+`squeue`
+
+or to check all jobs in the queue:
+
+`squeue -u user-name`
+
+Another form of this command is just "sq" which does the same thing except in a little different format. The main additional information that this command gives is the total number of cores for the job in the second to last column.
+
+**sinfo:** Command to get the status of all of the Slurm partitions:
+
+`sinfo`
+
+
+`PARTITION    AVAIL  TIMELIMIT  NODES  STATE NODELIST`
+
+`debug           up   infinite      1    mix node-153`
+
+`haswell*        up   infinite      4  down* node-[127-129,139]`
+
+`haswell*        up   infinite     15    mix node-[55-58,61,81,90,122-123,125-126,130,140-142]`
+
+`haswell*        up   infinite     67   idle node-[59,63-80,82-89,91-121,124,131-138]`
+
+`haswell-test    up   infinite      1   idle node-62`
+
+`skylake         up   infinite      1 drain* node-148`
+
+`skylake         up   infinite      4    mix node-[143-144,149-150]`
+
+`skylake         up   infinite      3   idle node-[145-147]`
+
+`gpu             up   infinite      1    mix gpu node-[g101,g102,g103,g104,g105]`
+
+`epyc            up   infinite      4    mix node-[151,153,155,158,163]`
+
+`epyc            up   infinite      1  alloc node-152`
+
+`epyc            up   infinite      7   idle node-[154,156-157,159-162,164]`
+
+`epyc-hm         up   infinite      2  alloc node-[167-168]`
+
+`epyc-hm         up   infinite      2   idle node-[169-170]`
+
