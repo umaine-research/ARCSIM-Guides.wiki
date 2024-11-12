@@ -46,7 +46,7 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
 `Please update conda by running`
 
-    `$ conda update -n base -c defaults conda`
+    ` $ conda update -n base -c defaults conda`
 
 `## Package Plan ##`
 
@@ -93,7 +93,7 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
 `Please update conda by running`
 
-    `$ conda update -n base -c defaults conda`
+    ` $ conda update -n base -c defaults conda`
 
 
 `## Package Plan ##`
@@ -102,7 +102,7 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
   `added / updated specs:`
 
-    `- zlib`
+    ` - zlib`
 
 
 `The following NEW packages will be INSTALLED:`
