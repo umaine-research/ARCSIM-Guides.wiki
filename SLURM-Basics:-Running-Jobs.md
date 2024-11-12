@@ -12,9 +12,9 @@ One way to submit jobs is to create a SLURM script that you submit to SLURM with
 
 `#SBATCH --mail-type=END,FAIL           # Mail events`
 
-`#SBATCH --mail-user=email@maine.edu    #Where to send mail`
+`#SBATCH --mail-user=email@maine.edu    # Where to send mail`
 
-`#SBATCH --ntasks=1                     #Run a single task`
+`#SBATCH --ntasks=1                     # Run a single task`
 
 `#SBATCH --cpus-per-task=4              # Run with 4 threads`
 
