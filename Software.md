@@ -24,9 +24,16 @@ To see what modules you currently have loaded run:
 To search for modules use the "module spider program-name" command like:
 
 ```[blackbear@penobscot ~]$ module spider namd```
-![connect_penobscot8](https://github.com/user-attachments/assets/b1c9e4b4-4fb2-469c-8b20-60a88878d443)
+
+Will return versions namd/2.9-gpu, namd/2.9, namd/2.11-gpu, namd/2.11
+
+For detailed information about a specific "namd" module (including how to load the modules) use the module's full name. For example:
+
+`$ module spider namd/2.9-gpu`
 
 Once you have found a module that you would like to use, you can load it into your environment with the "module load ..." command. For instance: 
 
 ```module load namd/2.11-gpu```
+
+
 
