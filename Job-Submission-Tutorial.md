@@ -175,5 +175,5 @@ From this output we see that it is running (STate = "R") and it has been running
 
 After 240 seconds, the job will stop sleeping and it will end. If we decided that we wanted to end the job sooner, we can use the **scancel** command with the Job ID:
 
-[blackbear@penobscot pi_MPI]$ scancel 961815
+`[blackbear@penobscot pi_MPI]$ scancel 961815`
 
