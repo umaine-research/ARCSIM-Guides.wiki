@@ -158,3 +158,59 @@ This command mimics the same command name in the Moab scheduler that we used to 
    `StdOut=/home/blackbear/pi_MPI/parallel_pi_962658.log`
 
    `Power=`
+
+**seff:** Command to check the memory and CPU efficiency of a job. This command is mostly useful after a job has completed:
+
+`seff JOB_ID`
+
+for instance:
+
+`[root@penobscot slurm]# seff 962658`
+
+`Job ID: 962658`
+
+`Cluster: penobscot`
+
+`Use of uninitialized value $user in concatenation (.) or string at /bin/seff line 154, <DATA> line 628.`
+
+`User/Group: /blackbear`
+
+`State: COMPLETED (exit code 0)`
+
+`Nodes: 2`
+
+`Cores per node: 4`
+
+`CPU Utilized: 00:00:00`
+
+`CPU Efficiency: 0.00% of 00:32:08 core-walltime`
+
+`Job Wall-clock time: 00:04:01`
+
+`Memory Utilized: 508.00 KB`
+
+`Memory Efficiency: 0.02% of 2.00 GB`
+
+`You have mail in /var/spool/mail/root`
+
+**tail -f:** Since you are logged into Katahdin and your job is running Checking output files
+
+# Partitions:
+
+In Slurm, the term "Partition" refers to a set of nodes. Other Resource Managers refer to these as Queues. Currently, the list of partitions on the Penobscot cluster is:
+
+debug: general debugging of code. Currently just a single node 
+
+haswell: The largest partition as far as the number of nodes and cores. Around 90 nodes, each with Intel Haswell or Broadwell CPUs with either 24 or 28 cores and 64 GB or 128 GB of RAM
+
+skylake: 8 Intel Skylake nodes, each with 36 cores and 256 GB of RAM
+
+epyc: a new partition to access the new AMD EPYC3 nodes. These 14 nodes each have 96 cores and 512 GB of RAM
+
+epyc-hm: these four nodes have AMD EPYC3 CPUs, 32 cores each node and with 1 TB of RAM
+
+gpu: Penobscot only. Five NVIDIA nodes with a variety of GPUs and up to 1 TB of RAM/
+
+
+The list of partitions, along with the current state of the nodes in the partitions can be retrieved with the "sinfo" command. For instance:
+
