@@ -86,10 +86,6 @@ Telemac is different than most programs that are run on the cluster in that in o
 
 * telemac3d.py
 
-A typical command to submit a job would be something like:
-
-`telemac2d.py t2d_gouttedo.cas --nctile=10 --ncnode=6 --walltime="10:00:00" --queue="haswell" --jobname="2d-test"`
-
 To find out what options there are for these programs run:
 
 `[blackbear@penobscot ~]$ telemac2d.py --help`
@@ -132,4 +128,16 @@ In setting up how these parameters are translated to SLURM, some of the descript
 
    `exit`
 
+The descriptions in --help for --ncnode and --nctile are backwards. That is, nctile refers to the number of nodes to allocate and --nctile refers to the number of tasks/cores per node to run. Keeping this in mind, a typical command to submit a job would be something like:
 
+`telemac2d.py t2d_gouttedo.cas --nctile=10 --ncnode=6 --walltime="10:00:00" --queue="haswell" --jobname="2d-test"`
+
+The above will allocate 10 nodes and 6 tasks/cores per node for a total of 60 tasks/cores/processes to run the job with. When this command is run a number of things happen:
+
+* a new directory is created based on the name of the input file and the current date/time
+
+* a new program is compiled in that new directory based on the settings of the input file
+
+* a job script is created 
+
+* the job is submitted 
