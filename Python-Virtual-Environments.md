@@ -128,4 +128,12 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
 `Executing transaction: done`
 
+If you want to use a VE in a cluster job, you just need to put these commands in your SLURM script:
 
+``module load anaconda3``
+
+``$INIT_CONDA``
+
+``conda activate cadillac``
+
+From there, you can run the python command to run your Python script.
