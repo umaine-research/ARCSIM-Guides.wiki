@@ -139,3 +139,12 @@ To submit the job to SLURM use the command `sbatch go.slurm`:
 
 `Submitted batch job 961815`
 
+The output of this command shows that SLURM has given this job the ID 961815. To see that it is running use the `squeue -u blackbear` command:
+
+`[blackbear@penobscot pi_MPI]$ squeue -u blackbear`
+
+`JOBID   PARTITION     NAME       USER      ST       TIME  NODES     NODELIST(REASON)`
+`961815   haswell    parallel     blackbear  R       1:07    2        node-[124-125]`
+
+From this output we see that it is running (STate = "R") and it has been running for a minute and 7 seconds using two nodes: node-124 and node-125. Based on the --output directive in the script, along with the ID that SLURM gave the job, the output file name should be: parallel_pi_961815.out. To see what the contents of this file are you can run the **`cat`** command:
+
