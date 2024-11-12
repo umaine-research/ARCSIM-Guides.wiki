@@ -92,9 +92,9 @@ To find out what options there are for these programs run:
 
 Help results will include:
 
-`  --jobname=JOBNAME     specify a jobname for HPC queue tracking`
+`--jobname=JOBNAME     specify a jobname for HPC queue tracking`
 
-`  --queue=HPC_QUEUE     specify a queue for HPC queue tracking`
+`--queue=HPC_QUEUE     specify a queue for HPC queue tracking`
 
 `--walltime=WALLTIME   specify a walltime for HPC queue tracking`
 
@@ -159,3 +159,129 @@ The above will allocate 10 nodes and 6 tasks/cores per node for a total of 60 ta
 * a job script is created 
 
 * the job is submitted 
+
+A directory will be created that includes the following:
+
+`[blackbear@penobscot t2d_gouttedo.cas_2022-09-14-11h46min55s]$ ls -alrt`
+
+`total 12358`
+
+`drwx------ 1 blackbear blackbear       21 Sep 14 11:46 ..`
+
+`-rw-rw-r-- 1 blackbear blackbear     5242 Sep 14 11:46 t2dfort.f`
+
+`-rw-rw-r-- 1 blackbear blackbear    19296 Sep 14 11:46 T2DCLI`
+
+`-rw-rw-r-- 1 blackbear blackbear   181988 Sep 14 11:46 T2DGEO`
+
+`-rw-rw-r-- 1 blackbear blackbear     2745 Sep 14 11:46 T2DCAS`
+
+`-rw-rw-r-- 1 blackbear blackbear   207550 Sep 14 11:46 T2DDICO`
+
+`-rw-rw-r-- 1 blackbear blackbear        4 Sep 14 11:46 CONFIG`
+
+`-rw-rw-r-- 1 blackbear blackbear     8848 Sep 14 11:46 t2dfort.o`
+
+`-rwxrwxr-x 1 blackbear blackbear 10424008 Sep 14 11:46 out_t2d_gouttedo`
+
+`-rw-rw-r-- 1 blackbear blackbear       53 Sep 14 11:46 MPI_HOSTFILE`
+
+`-rw-rw-r-- 1 blackbear blackbear       44 Sep 14 11:46 PARTEL.PAR`
+
+`-rw-rw-r-- 1 blackbear blackbear       74 Sep 14 11:46 PARAL`
+
+`-rw-rw-r-- 1 blackbear blackbear    14163 Sep 14 11:46 T2DPAR00005-00000`
+
+`-rw-rw-r-- 1 blackbear blackbear    11946 Sep 14 11:46 T2DPAR00005-00002`
+
+`-rw-rw-r-- 1 blackbear blackbear    18450 Sep 14 11:46 T2DPAR00005-00001`
+
+`-rw-rw-r-- 1 blackbear blackbear    13343 Sep 14 11:46 T2DPAR00005-00003`
+
+`-rw-rw-r-- 1 blackbear blackbear    16942 Sep 14 11:46 T2DPAR00005-00004`
+
+`-rw-rw-r-- 1 blackbear blackbear    12617 Sep 14 11:46 T2DPAR00005-00005`
+
+`-rw-rw-r-- 1 blackbear blackbear    31248 Sep 14 11:46 T2DGEO00005-00000`
+
+`-rw-rw-r-- 1 blackbear blackbear     8944 Sep 14 11:46 T2DCLI00005-00000`
+
+`-rw-rw-r-- 1 blackbear blackbear    31140 Sep 14 11:46 T2DGEO00005-00001`
+
+`-rw-rw-r-- 1 blackbear blackbear     5408 Sep 14 11:46 T2DCLI00005-00001`
+
+`-rw-rw-r-- 1 blackbear blackbear    31188 Sep 14 11:46 T2DGEO00005-00003`
+
+`-rw-rw-r-- 1 blackbear blackbear    30632 Sep 14 11:46 T2DGEO00005-00002`
+
+`-rw-rw-r-- 1 blackbear blackbear     8944 Sep 14 11:46 T2DCLI00005-00003`
+
+`-rw-rw-r-- 1 blackbear blackbear    14560 Sep 14 11:46 T2DCLI00005-00002`
+
+`-rw-rw-r-- 1 blackbear blackbear    31328 Sep 14 11:46 T2DGEO00005-00004`
+
+`-rw-rw-r-- 1 blackbear blackbear     4992 Sep 14 11:46 T2DCLI00005-00004`
+
+`-rw-rw-r-- 1 blackbear blackbear    31344 Sep 14 11:46 T2DGEO00005-00005`
+
+`-rw-rw-r-- 1 blackbear blackbear    14352 Sep 14 11:46 T2DCLI00005-00005`
+
+`-rw-rw-r-- 1 blackbear blackbear     3027 Sep 14 11:46 partel_T2DGEO.log`
+
+`-rwxr-xr-x 1 blackbear blackbear      377 Sep 14 11:46 HPC_STDIN`
+
+`-rw-rw-r-- 1 blackbear blackbear    10638 Sep 14 11:46 hpc-job.sortie`
+
+`drwxrwxr-x 1 blackbear blackbear       44 Sep 14 11:47 .`
+
+`-rw-rw-r-- 1 blackbear blackbear   228144 Sep 14 11:47 T2DRES00005-00002`
+
+`-rw-rw-r-- 1 blackbear blackbear   233364 Sep 14 11:47 T2DRES00005-00001`
+
+`-rw-rw-r-- 1 blackbear blackbear   232728 Sep 14 11:47 T2DRES00005-00000`
+
+`-rw-rw-r-- 1 blackbear blackbear   233568 Sep 14 11:47 T2DRES00005-00005`
+
+`-rw-rw-r-- 1 blackbear blackbear   234048 Sep 14 11:47 T2DRES00005-00004`
+
+`-rw-rw-r-- 1 blackbear blackbear   231924 Sep 14 11:47 T2DRES00005-00003`
+
+`-rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00002.LOG`
+
+`-rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00001.LOG`
+
+`-rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00005.LOG`
+
+`-rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00004.LOG`
+
+`-rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00003.LOG`
+
+`-rw-rw-r-- 1 blackbear blackbear       12 Sep 14 11:47 out_t2d_gouttedo.err`
+
+The SLURM script (called HPC_STDIN) looks like:
+
+`#!/bin/bash -l`
+
+`#SBATCH --output=hpc-job.sortie`
+
+`#SBATCH --error=out_t2d_gouttedo.err`
+
+`#SBATCH --job-name=telemac-test`
+
+`#SBATCH --partition=haswell`
+
+`#SBATCH --nodes=2`
+
+`#SBATCH --ntasks-per-node=3`
+
+`#SBATCH --mincpus=3`
+
+`#SBATCH --time=10:00`
+
+`#SBATCH --mem=59gb`
+
+`module load telemac/v7 anaconda2`
+
+`srun /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/out_t2d_gouttedo`
+
+`exit`
