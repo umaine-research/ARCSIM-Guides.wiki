@@ -116,11 +116,11 @@ In setting up how these parameters are translated to SLURM, some of the descript
 
    `#SBATCH --partition=<queue>`
 
-   `#SBATCH --nodes=<nctile>`
+   **`#SBATCH --nodes=<nctile>`**
 
-   `#SBATCH --ntasks-per-node=<ncnode>`
+   **`#SBATCH --ntasks-per-node=<ncnode>`**
 
-   `#SBATCH --mincpus=<ncnode>`
+   **`#SBATCH --mincpus=<ncnode>`**
 
    `#SBATCH --time=<walltime>`
 
