@@ -99,7 +99,7 @@ checkjob: Checking on the status of a job:
 
 This command mimics the same command name in the Moab scheduler that we used to use. Sample output:
 
-[blackbear@penobscot pi_MPI]$ checkjob 962658
+`[blackbear@penobscot pi_MPI]$ checkjob 962658`
 
 `JobId=962658 JobName=parallel_pi_test`
 
@@ -139,7 +139,7 @@ This command mimics the same command name in the Moab scheduler that we used to 
 
    `Socks/Node=* NtasksPerN:B:S:C=4:0:*:* CoreSpec=*`
 
-     `Nodes=node-[140-141] CPU_IDs=16-19 Mem=0 GRES_IDX=`
+   `Nodes=node-[140-141] CPU_IDs=16-19 Mem=0 GRES_IDX=`
 
    `MinCPUsNode=4 MinMemoryNode=1G MinTmpDiskNode=0`
 
@@ -193,7 +193,7 @@ This command mimics the same command name in the Moab scheduler that we used to 
 
    `Socks/Node=* NtasksPerN:B:S:C=4:0:*:* CoreSpec=*`
 
-     `Nodes=node-[140-141] CPU_IDs=16-19 Mem=0 GRES_IDX=`
+   `Nodes=node-[140-141] CPU_IDs=16-19 Mem=0 GRES_IDX=`
 
    `MinCPUsNode=4 MinMemoryNode=1G MinTmpDiskNode=0`
 
