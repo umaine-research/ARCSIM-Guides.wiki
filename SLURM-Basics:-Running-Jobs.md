@@ -27,3 +27,9 @@ One way to submit jobs is to create a SLURM script that you submit to SLURM with
 `module load module_name ...`
 
 `srun program param1 ... `
+
+﻿The ntasks and cpus-per-task change depending on if you have a multi-threaded program (one program that uses multiple threads) vs. a multi-process program (multiple processes like with MPI). In the MPI case, you'd set --ntasks=50 to run with 50 processes. Other directives to control how the job is configured:
+
+`#SBATCH --ntasks-per-node=4           # Run on a 4 cores per node`
+
+`#SBATCH --nodes=2                     # Run on a 2 nodes`
