@@ -93,16 +93,16 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
 `Please update conda by running`
 
-    ` $ conda update -n base -c defaults conda`
+`$ conda update -n base -c defaults conda`
 
 
 `## Package Plan ##`
 
   `environment location: /home/blackbear/.conda/envs/cadillac`
 
-  `added / updated specs:`
+`added / updated specs:`
 
-    ` - zlib`
+`- zlib`
 
 
 `The following NEW packages will be INSTALLED:`
