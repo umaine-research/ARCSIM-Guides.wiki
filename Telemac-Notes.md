@@ -90,6 +90,32 @@ To find out what options there are for these programs run:
 
 `[blackbear@penobscot ~]$ telemac2d.py --help`
 
+Results will include:
+
+`  --jobname=JOBNAME     specify a jobname for HPC queue tracking`
+
+`  --queue=HPC_QUEUE     specify a queue for HPC queue tracking`
+
+  `--walltime=WALLTIME   specify a walltime for HPC queue tracking`
+
+  `--email=EMAIL         specify an e-mail adress to warn when HPC job is`
+
+                        `finished`
+
+  `--hosts=HOSTS         specify the list of hosts available for parallel mode,`
+
+                        `';' delimited`
+
+  `--ncsize=NCSIZE       the number of processors forced in parallel mode`
+
+  `--nctile=NCTILE       the number of core per node. ncsize/nctile is the`
+
+                        `number of compute nodes`
+
+  `--ncnode=NCNODE       the number of of nodes. ncsize = ncnode*nctile is the`
+
+                        `total number of compute nodes`
+
 In setting up how these parameters are translated to SLURM, some of the descriptions were found to be misleading. Here is an example of what worked for the configuration file:
 
 `mpi_hosts:   penobscot`
