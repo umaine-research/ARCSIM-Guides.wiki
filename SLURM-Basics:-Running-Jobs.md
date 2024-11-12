@@ -77,7 +77,7 @@ Another form of this command is just "sq" which does the same thing except in a 
 
 `skylake         up   infinite      3   idle node-[145-147]`
 
-`gpu             up   infinite      1    mix gpu node-[g101,g102,g103,g104,g105]`
+`gpu             up   infinite      5    mix gpu node-[g101,g102,g103,g104,g105]`
 
 `epyc            up   infinite      4    mix node-[151,153,155,158,163]`
 
