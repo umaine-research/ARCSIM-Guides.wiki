@@ -52,7 +52,7 @@ or to check all jobs in the queue:
 
 `squeue -u user-name`
 
-Another form of this command is just "sq" which does the same thing except in a little different format. The main additional information that this command gives is the total number of cores for the job in the second to last column.
+Another form of this command is just **sq** which does the same thing except in a little different format. The main additional information that this command gives is the total number of cores for the job in the second to last column.
 
 **sinfo:** Command to get the status of all of the Slurm partitions:
 
@@ -93,7 +93,7 @@ Another form of this command is just "sq" which does the same thing except in a 
 
 `scancel JOB_ID`
 
-checkjob: Checking on the status of a job:
+**checkjob:** Checking on the status of a job:
 
 `checkjob JOB_ID`
 
@@ -199,24 +199,24 @@ for instance:
 
 In Slurm, the term "Partition" refers to a set of nodes. Other Resource Managers refer to these as Queues. Currently, the list of partitions on the Penobscot cluster is:
 
-debug: general debugging of code. Currently just a single node 
+* **debug:** general debugging of code. Currently just a single node 
 
-haswell: The largest partition as far as the number of nodes and cores. Around 90 nodes, each with Intel Haswell or Broadwell CPUs with either 24 or 28 cores and 64 GB or 128 GB of RAM
+* **haswell:** The largest partition as far as the number of nodes and cores. Around 90 nodes, each with Intel Haswell or Broadwell CPUs with either 24 or 28 cores and 64 GB or 128 GB of RAM
 
-skylake: 8 Intel Skylake nodes, each with 36 cores and 256 GB of RAM
+* **skylake:** 8 Intel Skylake nodes, each with 36 cores and 256 GB of RAM
 
-epyc: a new partition to access the new AMD EPYC3 nodes. These 14 nodes each have 96 cores and 512 GB of RAM
+* **epyc:** a new partition to access the new AMD EPYC3 nodes. These 14 nodes each have 96 cores and 512 GB of RAM
 
-epyc-hm: these four nodes have AMD EPYC3 CPUs, 32 cores each node and with 1 TB of RAM
+* **epyc-hm:** these four nodes have AMD EPYC3 CPUs, 32 cores each node and with 1 TB of RAM
 
-gpu: Penobscot only. Five NVIDIA nodes with a variety of GPUs and up to 1 TB of RAM/
+* **gpu:** Penobscot only. Five NVIDIA nodes with a variety of GPUs and up to 1 TB of RAM
 
 
 The list of partitions, along with the current state of the nodes in the partitions can be retrieved with the **sinfo** command. 
 
 # Interactive Jobs
 
-In general, you submit jobs to SLURM and the job gets sent to a node or set of nodes and it runs in the background. That is, after you submit the job, you are returned to the shell prompt and you can continue on with what you are doing. Occasionally, you might find that you want to interact with the job, directly on the node that it is running. You can do this by using the srun command like:
+In general, you submit jobs to SLURM and the job gets sent to a node or set of nodes and it runs in the background. That is, after you submit the job, you are returned to the shell prompt and you can continue on with what you are doing. Occasionally, you might find that you want to interact with the job, directly on the node that it is running. You can do this by using the **srun** command like:
 
 `srun --partition=epyc --ntasks=1 --cpus-per-task=4 --mem=64gb --gres=gpu:1 --time=10:00:00 --pty /bin/bash`
 
