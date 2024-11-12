@@ -46,7 +46,7 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
 `Please update conda by running`
 
-    ` $ conda update -n base -c defaults conda`
+`$ conda update -n base -c defaults conda`
 
 `## Package Plan ##`
 
