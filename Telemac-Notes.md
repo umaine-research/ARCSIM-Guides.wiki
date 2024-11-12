@@ -2,7 +2,7 @@ There are currently modules for two Telemac versions, v7 and v8p2r0. You can sea
 
 `[blackbear@penobscot ~]$ module spider telemac`
 
-For detailed information about a specific "telemac" module (including how to load the modules) use the module's full name.
+For detailed information about a specific telemac module (including how to load the modules) use the module's full name.
 
 `[blackbear@penobscot ~]$ module spider telemac/v7`  
 
@@ -61,3 +61,20 @@ When you first login, you will have a set of default modules loaded:
 `Currently Loaded Modules:`
 
   `1) autotools   2) prun/1.3   3) gnu8/8.3.0   4) mvapich2/2.3.2   5) ohpc`
+
+By loading the Telemac module, it should provide all dependencies to run Telemac. You do not need to worry about setting up Python or MVAPICH2. To load the module run:
+
+`module load telemac/v7`
+
+Then check the module list again. You should see:
+
+`[blackbear@penobscot ~]$ module list`
+
+`Currently Loaded Modules:`
+
+  `1) autotools   3) ohpc         5) intel/2017.1.132           7) gnu8/8.3.0        9) telemac/v7`
+
+  `2) prun/1.3    4) legacy/1.0   6) mvapich2-intel/intel-2.2   8) anaconda2/5.3.1`
+
+
+
