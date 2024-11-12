@@ -33,3 +33,10 @@ One way to submit jobs is to create a SLURM script that you submit to SLURM with
 `#SBATCH --ntasks-per-node=4           # Run on a 4 cores per node`
 
 `#SBATCH --nodes=2                     # Run on a 2 nodes`
+
+This would be for (for example) an MPI job running with 8 processes.
+
+# Useful SLURM Commands
+
+**sbatch:** Command to submit a job:
+
