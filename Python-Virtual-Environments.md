@@ -30,19 +30,13 @@ So to create a VE called 'cadillac' and install the zlib package into it:
 
 ```bash
 [blackbear@penobscot ~]$ module load anaconda3
-
 [blackbear@penobscot ~]$ $INIT_CONDA
-
 (base) [blackbear@penobscot ~]$ conda create --name cadillac
-
 Collecting package metadata (current_repodata.json): done
-
 Solving environment: done
 
 ==> WARNING: A newer version of conda exists. <==
-
   current version: 4.8.3
-
   latest version: 4.12.0
 
 Please update conda by running
@@ -56,40 +50,25 @@ $ conda update -n base -c defaults conda
 Proceed ([y]/n)? y
 
 Preparing transaction: done
-
 Verifying transaction: done
-
 Executing transaction: done
-
 #
-
 # To activate this environment, use
-
 #
-
 #     $ conda activate cadillac
-
 #
-
 # To deactivate an active environment, use
-
 #
-
 #     $ conda deactivate
 
 (base) [blackbear@penobscot ~]$ conda activate cadillac
-
 (cadillac) [blackbear@penobscot ~]$ conda install zlib
-
 Collecting package metadata (current_repodata.json): done
-
 Solving environment: done
 
 
 ==> WARNING: A newer version of conda exists. <==
-
   current version: 4.8.3
-
   latest version: 4.12.0
 
 Please update conda by running
@@ -102,40 +81,31 @@ $ conda update -n base -c defaults conda
   environment location: /home/blackbear/.conda/envs/cadillac
 
 added / updated specs:
-
 - zlib
 
 
 The following NEW packages will be INSTALLED:
 
   _libgcc_mutex      conda-forge/linux-64::_libgcc_mutex-0.1-conda_forge
-
   _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-1_gnu
-
   libgcc-ng          conda-forge/linux-64::libgcc-ng-11.2.0-h1d223b6_15
-
   libgomp            conda-forge/linux-64::libgomp-11.2.0-h1d223b6_15
-
   libzlib            conda-forge/linux-64::libzlib-1.2.11-h166bdaf_1014
-
   zlib               conda-forge/linux-64::zlib-1.2.11-h166bdaf_1014
 
 
 Proceed ([y]/n)? y
 
 Preparing transaction: done
-
 Verifying transaction: done
-
 Executing transaction: done
 ```
 
 If you want to use a VE in a cluster job, you just need to put these commands in your SLURM script:
 
-```module load anaconda3```
-
-```$INIT_CONDA```
-
-```conda activate cadillac```
+```
+module load anaconda3
+$INIT_CONDA
+conda activate cadillac```
 
 From there, you can run the python command to run your Python script.
