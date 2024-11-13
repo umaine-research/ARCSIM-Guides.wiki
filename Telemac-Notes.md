@@ -44,7 +44,6 @@ When you first login, a set of default modules will be loaded:
 [blackbear@penobscot ~]$ module list
 
 Currently Loaded Modules:
-
   1) autotools   2) prun/1.3   3) gnu8/8.3.0   4) mvapich2/2.3.2   5) ohpc
 ```
 
@@ -58,7 +57,6 @@ Then check the module list again. You should see:
 
 Currently Loaded Modules:
   1) autotools   3) ohpc         5) intel/2017.1.132           7) gnu8/8.3.0        9) telemac/v7
-
   2) prun/1.3    4) legacy/1.0   6) mvapich2-intel/intel-2.2   8) anaconda2/5.3.1
 ```
 
@@ -174,7 +172,7 @@ drwxrwxr-x 1 blackbear blackbear       44 Sep 14 11:47 .
 -rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00004.LOG
 -rw-rw-r-- 1 blackbear blackbear    10524 Sep 14 11:47 PE00005-00003.LOG
 -rw-rw-r-- 1 blackbear blackbear       12 Sep 14 11:47 out_t2d_gouttedo.err
-
+```
 The SLURM script (called HPC_STDIN) that was created will look like:
 ```bash
 #!/bin/bash -l
