@@ -30,9 +30,9 @@ Some useful information:
 
 * the Telemac software expects the old, obsolete 2.7 version of Python
 
-* the PATH variable gets updated with: /opt/ohpc/pub/telemac/v7/scripts/python27 added to the beginning
+* the PATH variable gets updated with: **/opt/ohpc/pub/telemac/v7/scripts/python27** added to the beginning
 
-* the Telemac configuration file is: /opt/ohpc/pub/telemac/v7/configs/systel.cis-centos.cfg
+* the Telemac configuration file is: **/opt/ohpc/pub/telemac/v7/configs/systel.cis-centos.cfg**
 
 * specific versions of MVAPICH2 (MPI Distributed Parallel libraries), METIS and Anaconda (Python) are loaded automatically
 
