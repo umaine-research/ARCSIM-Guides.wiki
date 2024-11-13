@@ -370,11 +370,5 @@ Submitted batch job 962653
 
    +> You need to wait for completion before re-collecting files using the option --merge
 
-
-
-
-
-
-
 My work is done
 ```
