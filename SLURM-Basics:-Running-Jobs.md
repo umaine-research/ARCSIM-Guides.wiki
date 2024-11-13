@@ -154,7 +154,7 @@ The list of partitions, along with the current state of the nodes in the partiti
 
 # Interactive Jobs
 
-In general, you submit jobs to SLURM and the job gets sent to a node or set of nodes and it runs in the background. That is, after you submit the job, you are returned to the shell prompt and you can continue on with what you are doing. Occasionally, you might find that you want to interact with the job, directly on the node that it is running. You can do this by using the **srun** command like:
+When you submit a job to SLURM, the job gets sent to a node or set of nodes and it runs in the background. After you submit the job, you are returned to the shell prompt and can continue on with what you are doing. Occasionally, you might find that you want to interact with the job, directly on the node that it is running. You can do this by using the **srun** command like:
 
 `srun --partition=epyc --ntasks=1 --cpus-per-task=4 --mem=64gb --gres=gpu:1 --time=10:00:00 --pty /bin/bash`
 
