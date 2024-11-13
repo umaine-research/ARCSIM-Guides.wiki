@@ -57,66 +57,68 @@ total 28
 -rw-r--r-- 1 blackbear blackbear  1143 Sep  9  2004 pi_MPI.f
 
 -rw-r--r-- 1 blackbear blackbear   780 Sep  9 14:51 README
+```
 
 This shows that both the gnu8/8.3.0 compiler suite and the mvapich2/2.3.2 version of MVAPICH2 are loaded into the environment and available to be used. Running the **make** command successfully compiled the pi_MPI.f code and linked it with the MPI libraries to create the new executable binary file called pi_MPI.
 
 In order to run this code on the cluster in parallel, it needs to be submitted to the SLURM scheduler. One way to do that is to use a SLURM script, which is a regular shell script that has directives in it that SLURM uses to know what resources the job needs to run. The file 'go.slurm' is the job script for this program:
+```bash
+#!/bin/bash
 
-`#!/bin/bash`
+#SBATCH --job-name=parallel_pi_test   # Job name
 
-`#SBATCH --job-name=parallel_pi_test   # Job name`
+#SBATCH --ntasks-per-node=4           # Run on a 4 cores per node 
 
-`#SBATCH --ntasks-per-node=4           # Run on a 4 cores per node `
+#SBATCH --nodes=2                     # Run on 2 nodes
 
-`#SBATCH --nodes=2                     # Run on 2 nodes`
+#SBATCH --mincpus=4                   # Make sure 4 cores per node
 
-`#SBATCH --mincpus=4                   # Make sure 4 cores per node`
+#SBATCH --partition=haswell           # Select partition
 
-`#SBATCH --partition=haswell           # Select partition`
+#SBATCH --mem=1gb                     # Job memory request
 
-`#SBATCH --mem=1gb                     # Job memory request`
+#SBATCH --time=00:05:00               # Time limit hrs:min:sec
 
-`#SBATCH --time=00:05:00               # Time limit hrs:min:sec`
+#SBATCH --output=parallel_pi_%j.log   # Standard output and error log
 
-`#SBATCH --output=parallel_pi_%j.log   # Standard output and error log`
+# If you want email notification uncomment below and edit email address
 
-`# If you want email notification uncomment below and edit email address`
+# #SBATCH --mail-type=begin        # send email when job begins
 
-`# #SBATCH --mail-type=begin        # send email when job begins`
+# #SBATCH --mail-type=end          # send email when job ends
 
-`# #SBATCH --mail-type=end          # send email when job ends`
+# #SBATCH --mail-type=fail         # send email if job fails
 
-`# #SBATCH --mail-type=fail         # send email if job fails`
-
-`# #SBATCH --mail-user=email.address@domain.com`
-
-
-`echo "====================================================="`
-
-`pwd; hostname; date`
-
-`echo "====================================================="`
+# #SBATCH --mail-user=email.address@domain.com
 
 
-`module load mvapich2`
+echo "====================================================="
 
-`echo "Running pi_MPI"`
+pwd; hostname; date
 
-
-`srun ./pi_MPI`
-
-`echo "====================================================="`
-
-`date`
+echo "====================================================="
 
 
-`echo " " `
+module load mvapich2
 
-`echo -n " Sleeping 240 seconds... "`
+echo "Running pi_MPI"
 
-`sleep 240`
 
-`echo "... done"`
+srun ./pi_MPI
+
+echo "====================================================="
+
+date
+
+
+echo " " 
+
+echo -n " Sleeping 240 seconds... "
+
+sleep 240
+
+echo "... done"
+```
 
 #SBATCH directive details for this tutorial can be found under SLURM basics. The main points of the script are:
 
