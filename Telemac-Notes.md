@@ -38,29 +38,31 @@ Some useful information:
 
 * The MVAPICH2 and Anaconda modules that are loaded may in turn load other modules.
 
-When you first login, you will have a set of default modules loaded:
 
-`[blackbear@penobscot ~]$ module list`
+When you first login, a set of default modules will be loaded:
+```
+[blackbear@penobscot ~]$ module list
 
-`Currently Loaded Modules:`
+Currently Loaded Modules:
 
-  `1) autotools   2) prun/1.3   3) gnu8/8.3.0   4) mvapich2/2.3.2   5) ohpc`
+  1) autotools   2) prun/1.3   3) gnu8/8.3.0   4) mvapich2/2.3.2   5) ohpc
+```
 
 By loading the Telemac module, it should provide all dependencies to run Telemac. You do not need to worry about setting up Python or MVAPICH2. To load the module run:
 
 `module load telemac/v7`
 
 Then check the module list again. You should see:
+```
+[blackbear@penobscot ~]$ module list
 
-`[blackbear@penobscot ~]$ module list`
+Currently Loaded Modules:
+  1) autotools   3) ohpc         5) intel/2017.1.132           7) gnu8/8.3.0        9) telemac/v7
 
-`Currently Loaded Modules:`
+  2) prun/1.3    4) legacy/1.0   6) mvapich2-intel/intel-2.2   8) anaconda2/5.3.1
+```
 
-  `1) autotools   3) ohpc         5) intel/2017.1.132           7) gnu8/8.3.0        9) telemac/v7`
-
-  `2) prun/1.3    4) legacy/1.0   6) mvapich2-intel/intel-2.2   8) anaconda2/5.3.1`
-
-The telemac/v7 module is there but also the anaconda2/5.3.1 module has been added. You can also see that the version of the MVAPICH2 module has changed from mvapich2/2.3.2 to mvapich2-intel/intel-2.2. In addition, the intel/2017.1.132 compiler module has been added as well as a module called legacy/1.0. The gnu8/8.3.0 module is still loaded because the Intel compilers require it.
+The telemac/v7 module is there but also the **anaconda2/5.3.1** module has been added. You can also see that the version of the MVAPICH2 module has changed from **mvapich2/2.3.2** to **mvapich2-intel/intel-2.2**. In addition, the **intel/2017.1.132** compiler module has been added as well as a module called **legacy/1.0**. The **gnu8/8.3.0** module is still loaded because the Intel compilers require it.
 
 Telemac is different than most programs that are run on the cluster in that in order to submit a job you just run a Telemac command rather than needing to create a job script to submit. The general Telemac commands for running models are:
 
