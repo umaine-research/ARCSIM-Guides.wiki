@@ -21,42 +21,42 @@ total 5
 The pi_MPI.f file is the parallel Fortran source code for calculating Pi. In order to create an executable program, this code will need to be compiled with a Fortran compiler and then linked into an executable binary. The Makefile is used to help compile and link the program with the MPI libraries. 
 
 In order to compile the source code and create the binary file, both a Fortran compiler and a MPI library need to be in the shell environment. By default, this is already set up using a Gnu compiler and a MVAPICH2 version of MPI that was built with the same version of the Gnu compiler. Here is how to check that they are there and then to compile and link the code:
+```
+[blackbear@penobscot ~]$ module list
 
-`[blackbear@penobscot ~]$ module list`
+Currently Loaded Modules:
 
-`Currently Loaded Modules:`
+  1) autotools   2) prun/1.3   3) gnu8/8.3.0   4) mvapich2/2.3.2   5) ohpc
 
-  `1) autotools   2) prun/1.3   3) gnu8/8.3.0   4) mvapich2/2.3.2   5) ohpc`
-
-`[blackbear@penobscot ~]$ cd pi_MPI/`
-
-
-`[blackbear@penobscot pi_MPI]$ make`
-
-`compiling with MPI version that is loaded`
-
-`make -k any`
-
-`make[1]: Entering directory /home/blackbear/pi_MPI`
-
-`mpif77 -o pi_MPI pi_MPI.f`
-
-`make[1]: Leaving directory /home/blackbear/pi_MPI`
+[blackbear@penobscot ~]$ cd pi_MPI/
 
 
-`[blackbear@penobscot pi_MPI]$ ls -l`
+[blackbear@penobscot pi_MPI]$ make
 
-`total 28`
+compiling with MPI version that is loaded
 
-`-rw-rw-r-- 1 blackbear blackbear  1146 Sep  9 14:53 go.slurm`
+make -k any
 
-`-rw-r--r-- 1 blackbear blackbear   260 Aug  1  2012 Makefile`
+make[1]: Entering directory /home/blackbear/pi_MPI
 
-`-rwxrwxr-x 1 blackbear blackbear 23792 Sep  9 15:40 pi_MPI`
+mpif77 -o pi_MPI pi_MPI.f
 
-`-rw-r--r-- 1 blackbear blackbear  1143 Sep  9  2004 pi_MPI.f`
+make[1]: Leaving directory /home/blackbear/pi_MPI
 
-`-rw-r--r-- 1 blackbear blackbear   780 Sep  9 14:51 README`
+
+[blackbear@penobscot pi_MPI]$ ls -l
+
+total 28
+
+-rw-rw-r-- 1 blackbear blackbear  1146 Sep  9 14:53 go.slurm
+
+-rw-r--r-- 1 blackbear blackbear   260 Aug  1  2012 Makefile
+
+-rwxrwxr-x 1 blackbear blackbear 23792 Sep  9 15:40 pi_MPI
+
+-rw-r--r-- 1 blackbear blackbear  1143 Sep  9  2004 pi_MPI.f
+
+-rw-r--r-- 1 blackbear blackbear   780 Sep  9 14:51 README
 
 This shows that both the gnu8/8.3.0 compiler suite and the mvapich2/2.3.2 version of MVAPICH2 are loaded into the environment and available to be used. Running the **make** command successfully compiled the pi_MPI.f code and linked it with the MPI libraries to create the new executable binary file called pi_MPI.
 
