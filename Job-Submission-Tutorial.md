@@ -59,7 +59,7 @@ In order to run this code on the cluster in parallel, it needs to be submitted t
 # #SBATCH --mail-user=email.address@domain.com
 
 echo "====================================================="
-; hostname; date
+pwd; hostname; date
 echo "====================================================="
 
 module load mvapich2
@@ -92,44 +92,32 @@ We don't need to tell it how many processes to use since SLURM passes this infor
 Since this program is so fast (it will take just a few seconds and most of that time is spent setting the job up to run on the nodes), there is a section of the script after the **srun** command that just says to sleep for 240 seconds. This will give us time to see the job in the queue. 
 
 To submit the job to SLURM use the command `sbatch go.slurm`:
-
-`[blackbear@penobscot pi_MPI]$ sbatch go.slurm`
-
-`Submitted batch job 961815`
-
+```
+[blackbear@penobscot pi_MPI]$ sbatch go.slurm
+Submitted batch job 961815
+```
 The output of this command shows that SLURM has given this job the ID 961815. To see that it is running use the `squeue -u blackbear` command:
-
-`[ pi_MPI]$ squeue -u blackbear`
-
-`JOBID   PARTITION     NAME       USER      ST       TIME  NODES     NODELIST(REASON)`
-
-`961815   haswell    parallel     blackbear  R       1:07    2        node-[124-125]`
+```
+[blackbear@penobscot pi_MPI]$ squeue -u blackbear
+JOBID   PARTITION     NAME       USER      ST       TIME  NODES     NODELIST(REASON)
+961815   haswell    parallel     blackbear  R       1:07    2        node-[124-125]
+```
 
 From this output we see that it is running (STate = "R") and it has been running for a minute and 7 seconds using two nodes: node-124 and node-125. Based on the --output directive in the script, along with the ID that SLURM gave the job, the output file name should be: parallel_pi_961815.out. To see what the contents of this file are you can run the **cat** command:
-
-`[blackbear@penobscot pi_MPI]$ cat parallel_pi_961815.log `
-
-`=====================================================`
-
-`/home/blackbear/pi_MPI`
-
-`node-124.cluster`
-
-`Fri Sep  9 16:08:55 EDT 2022`
-
-`=====================================================`
-
-`Running pi_MPI`
-
- `pi is   3.1415926535867702      Error is   3.0229152514493762E-012`
-
- `time is    3.5623960494995117       seconds`
-
-`=====================================================`
-
-`Fri Sep  9 16:09:00 EDT 2022`
-
- `Sleeping 240 seconds...`
+```
+[blackbear@penobscot pi_MPI]$ cat parallel_pi_961815.log
+=====================================================
+/home/blackbear/pi_MPI
+node-124.cluster
+Fri Sep  9 16:08:55 EDT 2022
+=====================================================
+Running pi_MPI
+ pi is   3.1415926535867702      Error is   3.0229152514493762E-012
+ time is    3.5623960494995117       seconds
+=====================================================
+Fri Sep  9 16:09:00 EDT 2022
+  Sleeping 240 seconds...
+```
 
 After 240 seconds, the job will stop sleeping and it will end. If we decided that we wanted to end the job sooner, we can use the **scancel** command with the Job ID:
 
