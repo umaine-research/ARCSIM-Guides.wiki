@@ -6,15 +6,10 @@ When each account is created, a directory called pi_MPI is included that has a s
 If you have a new account, you will have a pi_MPI directory with the following contents. The user for this tutorial is "blackbear":
 ```
 [blackbear@penobscot ~]$ ls -l pi_MPI
-
 total 5
-
 -rw-rw-r-- 1 blackbear blackbear 1146 Sep  9 14:53 go.slurm
-
 -rw-r--r-- 1 blackbear blackbear  260 Aug  1  2012 Makefile
-
 -rw-r--r-- 1 blackbear blackbear 1143 Sep  9  2004 pi_MPI.f
-
 -rw-r--r-- 1 blackbear blackbear  780 Sep  9 14:51 README
 ```
 
