@@ -86,7 +86,7 @@ Help results include:
 --ncnode=NCNODE       the number of of nodes. ncsize = ncnode*nctile is the total number of compute nodes
 ```
 
-In setting up how these parameters are translated to SLURM, some of the descriptions were found to be misleading. Here is an example of what worked for the configuration file:
+In setting up how these parameters are translated to SLURM, some of the above descriptions were found to be misleading. Here is an example of what worked for the configuration file:
 ```
 mpi_hosts:   penobscot
 mpi_cmdexec: srun <exename>
