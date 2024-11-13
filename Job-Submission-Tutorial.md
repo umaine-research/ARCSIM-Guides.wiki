@@ -44,59 +44,34 @@ This shows that both the gnu8/8.3.0 compiler suite and the mvapich2/2.3.2 versio
 In order to run this code on the cluster in parallel, it needs to be submitted to the SLURM scheduler. One way to do that is to use a SLURM script, which is a regular shell script that has directives in it that SLURM uses to know what resources the job needs to run. The file 'go.slurm' is the job script for this program:
 ```bash
 #!/bin/bash
-
 #SBATCH --job-name=parallel_pi_test   # Job name
-
 #SBATCH --ntasks-per-node=4           # Run on a 4 cores per node 
-
 #SBATCH --nodes=2                     # Run on 2 nodes
-
 #SBATCH --mincpus=4                   # Make sure 4 cores per node
-
 #SBATCH --partition=haswell           # Select partition
-
 #SBATCH --mem=1gb                     # Job memory request
-
 #SBATCH --time=00:05:00               # Time limit hrs:min:sec
-
 #SBATCH --output=parallel_pi_%j.log   # Standard output and error log
-
 # If you want email notification uncomment below and edit email address
-
 # #SBATCH --mail-type=begin        # send email when job begins
-
 # #SBATCH --mail-type=end          # send email when job ends
-
 # #SBATCH --mail-type=fail         # send email if job fails
-
 # #SBATCH --mail-user=email.address@domain.com
 
-
 echo "====================================================="
-
-pwd; hostname; date
-
+; hostname; date
 echo "====================================================="
-
 
 module load mvapich2
-
 echo "Running pi_MPI"
 
-
 srun ./pi_MPI
-
 echo "====================================================="
-
 date
 
-
 echo " " 
-
 echo -n " Sleeping 240 seconds... "
-
 sleep 240
-
 echo "... done"
 ```
 
