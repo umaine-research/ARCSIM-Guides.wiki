@@ -98,9 +98,9 @@ hpc_stdin: #!/bin/bash -l
    #SBATCH --error=<exename>.err
    #SBATCH --job-name=<jobname>
    #SBATCH --partition=<queue>
- **#SBATCH --nodes=<nctile>**
- **#SBATCH --ntasks-per-node=<ncnode>**
- **#SBATCH --mincpus=<ncnode>**
+   #SBATCH --nodes=<nctile>
+   #SBATCH --ntasks-per-node=<ncnode>
+   #SBATCH --mincpus=<ncnode>
    #SBATCH --time=<walltime>
    #SBATCH --mem=59gb
 
