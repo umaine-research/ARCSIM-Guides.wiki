@@ -103,7 +103,8 @@ Executing transaction: done
 
 If you want to use a VE in a cluster job, you just need to put these commands in your SLURM script:
 
-```module load anaconda3
+```
+module load anaconda3
 $INIT_CONDA
 conda activate cadillac
 ```
