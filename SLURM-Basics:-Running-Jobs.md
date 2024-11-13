@@ -114,34 +114,22 @@ Power=
 `seff JOB_ID`
 
 for instance:
-
-`[root@penobscot slurm]# seff 962658`
-
-`Job ID: 962658`
-
-`Cluster: penobscot`
-
-`Use of uninitialized value $user in concatenation (.) or string at /bin/seff line 154, <DATA> line 628.`
-
-`User/Group: /blackbear`
-
-`State: COMPLETED (exit code 0)`
-
-`Nodes: 2`
-
-`Cores per node: 4`
-
-`CPU Utilized: 00:00:00`
-
-`CPU Efficiency: 0.00% of 00:32:08 core-walltime`
-
-`Job Wall-clock time: 00:04:01`
-
-`Memory Utilized: 508.00 KB`
-
-`Memory Efficiency: 0.02% of 2.00 GB`
-
-`You have mail in /var/spool/mail/root`
+```
+[root@penobscot slurm]# seff 962658
+Job ID: 962658
+Cluster: penobscot
+Use of uninitialized value $user in concatenation (.) or string at /bin/seff line 154, <DATA> line 628.
+User/Group: /blackbear
+State: COMPLETED (exit code 0)
+Nodes: 2
+Cores per node: 4
+CPU Utilized: 00:00:00
+CPU Efficiency: 0.00% of 00:32:08 core-walltime
+Job Wall-clock time: 00:04:01
+Memory Utilized: 508.00 KB
+Memory Efficiency: 0.02% of 2.00 GB
+You have mail in /var/spool/mail/root
+```
 
 **tail -f:** Since you are logged into Katahdin and your job is running Checking output files
 
