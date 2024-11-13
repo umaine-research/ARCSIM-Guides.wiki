@@ -28,11 +28,11 @@ From there, you can install packages into your new VE using the **conda** comman
 
 So to create a VE called 'cadillac' and install the zlib package into it:
 
-`[blackbear@penobscot ~]$ module load anaconda3`
+```[blackbear@penobscot ~]$ module load anaconda3
 
-`[blackbear@penobscot ~]$ $INIT_CONDA`
+[blackbear@penobscot ~]$ $INIT_CONDA
 
-`(base) [blackbear@penobscot ~]$ conda create --name cadillac`
+(base) [blackbear@penobscot ~]$ conda create --name cadillac```
 
 `Collecting package metadata (current_repodata.json): done`
 
