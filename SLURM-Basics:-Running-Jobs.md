@@ -71,7 +71,7 @@ epyc-hm         up   infinite      2   idle node-[169-170]
 
 `scancel JOB_ID`
 
-**checkjob:** Checking on the status of a job:
+**checkjob:** The checkjob command can be used to get more information about a job or to check on the status of a job:
 
 `checkjob JOB_ID`
 
