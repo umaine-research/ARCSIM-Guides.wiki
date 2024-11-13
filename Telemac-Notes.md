@@ -190,7 +190,8 @@ srun /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/out_t2d
 exit
 ```
 
-```[abol@katahdin gouttedo]$ telemac2d.py /home/abol/telemac/gouttedo/t2d_gouttedo.cas --nctile=2 --ncnode=3 --walltime=10:00 --queue=haswell --jobname=telemac-test
+```
+[abol@katahdin gouttedo]$ telemac2d.py /home/abol/telemac/gouttedo/t2d_gouttedo.cas --nctile=2 --ncnode=3 --walltime=10:00 --queue=haswell --jobname=telemac-test
 
 
 
