@@ -28,105 +28,107 @@ From there, you can install packages into your new VE using the **conda** comman
 
 So to create a VE called 'cadillac' and install the zlib package into it:
 
-`[blackbear@penobscot ~]$ module load anaconda3`
+```
+[blackbear@penobscot ~]$ module load anaconda3
 
-`[blackbear@penobscot ~]$ $INIT_CONDA`
+[blackbear@penobscot ~]$ $INIT_CONDA
 
-`(base) [blackbear@penobscot ~]$ conda create --name cadillac`
+(base) [blackbear@penobscot ~]$ conda create --name cadillac
 
-`Collecting package metadata (current_repodata.json): done`
+Collecting package metadata (current_repodata.json): done
 
-`Solving environment: done`
+Solving environment: done
 
-`==> WARNING: A newer version of conda exists. <==`
+==> WARNING: A newer version of conda exists. <==
 
-  `current version: 4.8.3`
+  current version: 4.8.3
 
-  `latest version: 4.12.0`
+  latest version: 4.12.0
 
-`Please update conda by running`
+Please update conda by running
 
-`$ conda update -n base -c defaults conda`
+$ conda update -n base -c defaults conda
 
-`## Package Plan ##`
+## Package Plan ##
 
-  `environment location: /home/blackbear/.conda/envs/cadillac`
+  environment location: /home/blackbear/.conda/envs/cadillac
 
-`Proceed ([y]/n)? y`
+Proceed ([y]/n)? y
 
-`Preparing transaction: done`
+Preparing transaction: done
 
-`Verifying transaction: done`
+Verifying transaction: done
 
-`Executing transaction: done`
+Executing transaction: done
 
-`#`
+#
 
-`# To activate this environment, use`
+# To activate this environment, use
 
-`#`
+#
 
-`#     $ conda activate cadillac`
+#     $ conda activate cadillac
 
-`#`
+#
 
-`# To deactivate an active environment, use`
+# To deactivate an active environment, use
 
-`#`
+#
 
-`#     $ conda deactivate`
+#     $ conda deactivate
 
-`(base) [blackbear@penobscot ~]$ conda activate cadillac`
+(base) [blackbear@penobscot ~]$ conda activate cadillac
 
-`(cadillac) [blackbear@penobscot ~]$ conda install zlib`
+(cadillac) [blackbear@penobscot ~]$ conda install zlib
 
-`Collecting package metadata (current_repodata.json): done`
+Collecting package metadata (current_repodata.json): done
 
-`Solving environment: done`
-
-
-`==> WARNING: A newer version of conda exists. <==`
-
-  `current version: 4.8.3`
-
-  `latest version: 4.12.0`
-
-`Please update conda by running`
-
-`$ conda update -n base -c defaults conda`
+Solving environment: done
 
 
-`## Package Plan ##`
+==> WARNING: A newer version of conda exists. <==
 
-  `environment location: /home/blackbear/.conda/envs/cadillac`
+  current version: 4.8.3
 
-`added / updated specs:`
+  latest version: 4.12.0
 
-`- zlib`
+Please update conda by running
 
-
-`The following NEW packages will be INSTALLED:`
-
-  `_libgcc_mutex      conda-forge/linux-64::_libgcc_mutex-0.1-conda_forge`
-
-  `_openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-1_gnu`
-
-  `libgcc-ng          conda-forge/linux-64::libgcc-ng-11.2.0-h1d223b6_15`
-
-  `libgomp            conda-forge/linux-64::libgomp-11.2.0-h1d223b6_15`
-
-  `libzlib            conda-forge/linux-64::libzlib-1.2.11-h166bdaf_1014`
-
-  `zlib               conda-forge/linux-64::zlib-1.2.11-h166bdaf_1014`
+$ conda update -n base -c defaults conda
 
 
-`Proceed ([y]/n)? y`
+## Package Plan ##
 
-`Preparing transaction: done`
+  environment location: /home/blackbear/.conda/envs/cadillac
 
-`Verifying transaction: done`
+added / updated specs:
 
-`Executing transaction: done`
+- zlib
+
+
+The following NEW packages will be INSTALLED:
+
+  _libgcc_mutex      conda-forge/linux-64::_libgcc_mutex-0.1-conda_forge
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-1_gnu
+
+  libgcc-ng          conda-forge/linux-64::libgcc-ng-11.2.0-h1d223b6_15
+
+  libgomp            conda-forge/linux-64::libgomp-11.2.0-h1d223b6_15
+
+  libzlib            conda-forge/linux-64::libzlib-1.2.11-h166bdaf_1014
+
+  zlib               conda-forge/linux-64::zlib-1.2.11-h166bdaf_1014
+
+
+Proceed ([y]/n)? y
+
+Preparing transaction: done
+
+Verifying transaction: done
+
+Executing transaction: done
+```
 
 If you want to use a VE in a cluster job, you just need to put these commands in your SLURM script:
 
