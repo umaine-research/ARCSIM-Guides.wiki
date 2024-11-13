@@ -122,6 +122,138 @@ The above will allocate 10 nodes and 6 tasks/cores per node for a total of 60 ta
 
 * the job is submitted 
 
+This is an example:
+
+```
+[abol@katahdin gouttedo]$ telemac2d.py /home/abol/telemac/gouttedo/t2d_gouttedo.cas --nctile=2 --ncnode=3 --walltime=10:00 --queue=haswell --jobname=telemac-test
+
+
+
+Loading Options and Configurations
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+                _                                                        _       _               
+
+               | |                                                      (_)     (_)              
+
+  _   _  _ __  | | __ _ __    ___  __      __ _ __    _ __   ___ __   __ _  ___  _   ___   _ __  
+
+ | | | || '_ \ | |/ /| '_ \  / _ \ \ \ /\ / /| '_ \  | '__| / _ \\ \ / /| |/ __|| | / _ \ | '_ \ 
+
+ | |_| || | | ||   < | | | || (_) | \ V  V / | | | | | |   |  __/ \ V / | |\__ \| || (_) || | | |
+
+  \__,_||_| |_||_|\_\|_| |_| \___/   \_/\_/  |_| |_| |_|    \___|  \_/  |_||___/|_| \___/ |_| |_|
+
+                                                                                                 
+
+... parsing configuration file: /opt/ohpc/pub/telemac/v7/configs/systel.cis-centos.cfg
+
+
+Running your CAS file for:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+    +> configuration: cluster
+    +> parallel mode on the HPC queue, using mpiexec within the queue.
+    |  In that case, the file partitioning and assembly are done by the
+    |  python on the main node.
+    |  (the merge would have to be done manually)
+    |  The only difference with hydru is the presence of the key
+    |  hpc_cmdexec. Of course, you also need the key hpc_stdin.
+    +> root:          /opt/ohpc/pub/telemac/v7
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+... reading the main module dictionary
+
+... processing the main CAS file(s)
+
+    +> running in English
+
+... handling temporary directories
+
+... checking coupling between codes
+
+... checking parallelisation
+
+... first pass at copying all input files
+       copying:  t2d_gouttedo.f /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/t2dfort.f
+       copying:  geo_gouttedo.cli /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DCLI
+       copying:  geo_gouttedo.slf /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DGEO
+    re-copying:  /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DCAS
+       copying:  telemac2d.dico /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DDICO
+
+                                                                               
+... checking the executable
+mpifort for MVAPICH2 version 2.2
+ifort: warning #10315: specifying -lm before files may supersede the Intel(R) math library and affect performance
+ifort version 17.0.1
+/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/bin/intel64/fortcom    -mGLOB_em64t=TRUE -mP1OPT_version=17.0-intel64 -mGLOB_diag_file=t2dfort.diag -mGLOB_long_size_64 -mGLOB_routine_pointer_size_64 -mGLOB_source_language=GLOB_SOURCE_LANGUAGE_F90 -mP2OPT_static_promotion -mP1OPT_print_version=FALSE -mCG_use_gas_got_workaround=F -mP2OPT_align_option_used=TRUE -mGLOB_gcc_version=830 "-mGLOB_options_string=-I/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/include -I/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/include -convert big_endian -lpthread -v -lm -o t2d_gouttedo -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -lmpifort -Wl,-rpath -Wl,/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -Wl,--enable-new-dtags -lmpi" -mGLOB_cxx_limited_range=FALSE -mCG_extend_parms=FALSE -mGLOB_compiler_bin_directory=/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/bin/intel64 -mGLOB_as_output_backup_file_name=/tmp/ifortKY2l8Was_.s -mGLOB_dashboard_use_source_name -mIPOPT_activate -mGLOB_product_id_code=0x22006d8f -mP3OPT_use_mspp_call_convention -mP2OPT_subs_out_of_bound=FALSE -mP2OPT_disam_type_based_disam=2 -mGLOB_ansi_alias -mPGOPTI_value_profile_use=T -mGLOB_opt_report_use_source_name -mP2OPT_il0_array_sections=TRUE -mGLOB_offload_mode=1 -mP2OPT_offload_unique_var_string=ifort1737642580wqVHKX -mP2OPT_hlo -mP2OPT_hpo_rtt_control=0 -mIPOPT_args_in_regs=0 -mP2OPT_disam_assume_nonstd_intent_in=FALSE -mGLOB_imf_mapping_library=/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/bin/intel64/libiml_attr.so -mPGOPTI_gen_threadsafe_level=0 -mIPOPT_link -mIPOPT_ipo_activate -mIPOPT_mo_activate -mIPOPT_source_files_list=/tmp/ifortslisldll71 -mIPOPT_mo_global_data -mIPOPT_link_script_file=/tmp/ifortscriptQGEOMF "-mIPOPT_cmdline_link="/lib/../lib64/crt1.o" "/lib/../lib64/crti.o" "/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtbegin.o" "--eh-frame-hdr" "--build-id" "-dynamic-linker" "/lib64/ld-linux-x86-64.so.2" "-m" "elf_x86_64" "-L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib" "-o" "t2d_gouttedo" "/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin/for_main.o" "-L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64/" "-L/lib/../lib64" "-L/lib/../lib64/" "-L/usr/lib/../lib64" "-L/usr/lib/../lib64/" "-L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64/" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64/" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64/" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../" "-L/lib64" "-L/lib/" "-L/usr/lib64" "-L/usr/lib" "-lpthread" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin" "-Bstatic" "-limf" "-Bdynamic" "-lm" "t2dfort.o" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/telemac2d/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/waqtel/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/tomawac/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/sisyphe/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/stbtel/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/ad/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/nestor/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/bief/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/hermes/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/parallel/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/damocles/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/special/homere_telemac2d.a" "/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/libmpich.so" "/opt/ohpc/pub/metis/5.1.0-intel/lib/libmetis.a" "-lmpifort" "-rpath" "/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib" "--enable-new-dtags" "-lmpi" "-Bdynamic" "-Bstatic" "-lifport" "-lifcoremt" "-limf" "-lsvml" "-Bdynamic" "-lm" "-Bstatic" "-lipgo" "-lirc" "-Bdynamic" "-lpthread" "-Bstatic" "-lsvml" "-Bdynamic" "-lc" "-lgcc" "-lgcc_s" "-Bstatic" "-lirc_s" "-Bdynamic" "-ldl" "-lc" "/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtend.o" "/lib/../lib64/crtn.o"" -mIPOPT_il_in_obj -mIPOPT_ipo_activate_warn=FALSE -mIPOPT_obj_output_file_name=/tmp/ipo_iforthSWC6b.o -mIPOPT_whole_archive_fixup_file_name=/tmp/ifortwarch5FvTbS -mGLOB_linker_version=2.27 -mGLOB_driver_tempfile_name=/tmp/iforttempfileCcoVSv -mP3OPT_asm_target=P3OPT_ASM_TARGET_GAS -mGLOB_async_unwind_tables=TRUE -mGLOB_obj_output_file=/tmp/ipo_iforthSWC6b.o -mGLOB_source_dialect=GLOB_SOURCE_DIALECT_NONE -mP1OPT_source_file_name=ipo_out.f -mP2OPT_symtab_type_copy=true t2dfort.o -mIPOPT_object_files=T -mIPOPT_assembly_files=/tmp/ifortalisvOFvrt -mIPOPT_generated_tempfiles=/tmp/ifortelisynAX66 -mIPOPT_embedded_object_base_name=/tmp/iforteobj5zPpMK -mIPOPT_cmdline_link_new_name=/tmp/ifortllisieqSro
+
+ld    /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtbegin.o --eh-frame-hdr --build-id -dynamic-linker /lib64/ld-linux-x86-64.so.2 -m elf_x86_64 -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -o t2d_gouttedo /opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin/for_main.o -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/ -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64 -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64/ -L/lib/../lib64 -L/lib/../lib64/ -L/usr/lib/../lib64 -L/usr/lib/../lib64/ -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/ -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64/ -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64/ -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64/ -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../ -L/lib64 -L/lib/ -L/usr/lib64 -L/usr/lib -lpthread -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin -Bstatic -limf -Bdynamic -lm t2dfort.o /opt/ohpc/pub/telemac/v7/builds/cluster/lib/telemac2d/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/waqtel/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/tomawac/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/sisyphe/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/stbtel/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/ad/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/nestor/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/bief/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/hermes/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/parallel/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/damocles/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/special/homere_telemac2d.a /opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/libmpich.so /opt/ohpc/pub/metis/5.1.0-intel/lib/libmetis.a -lmpifort -rpath /opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib --enable-new-dtags -lmpi -Bdynamic -Bstatic -lifport -lifcoremt -limf -lsvml -Bdynamic -lm -Bstatic -lipgo -lirc -Bdynamic -lpthread -Bstatic -lsvml -Bdynamic -lc -lgcc -lgcc_s -Bstatic -lirc_s -Bdynamic -ldl -lc /opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtend.o /lib/../lib64/crtn.o
+
+    created:  t2d_gouttedo
+    re-copying:  t2d_gouttedo /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/out_t2d_gouttedo
+
+
+... modifying run command to MPI instruction
+                                                                           
+
+... modifying run command to PARTEL instruction
+
+
+... partitioning base files (geo, conlim, sections, zones and weirs)
+
+    +>  /opt/ohpc/pub/telemac/v7/builds/cluster/bin/partel  < PARTEL.PAR >> partel_T2DGEO.log
+
+0
+
+... splitting / copying other input files
+
+
+... handling sortie file(s)
+
+
+
+Running your simulation(s) :
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+... modifying run command to HPC instruction
+
+  _          _                                ___       _            _                        _    
+
+ | |        | |                              |__ \     | |          | |                      | |   
+
+ | |_   ___ | |  ___  _ __ ___    __ _   ___    ) |  __| |  ______  | |_  _ __  _   _  _ __  | | __
+
+ | __| / _ \| | / _ \| '_ ` _ \  / _` | / __|  / /  / _` | |______| | __|| '__|| | | || '_ \ | |/ /
+
+ | |_ |  __/| ||  __/| | | | | || (_| || (__  / /_ | (_| |          | |_ | |   | |_| || | | ||   < 
+
+  \__| \___||_| \___||_| |_| |_| \__,_| \___||____| \__,_|           \__||_|    \__,_||_| |_||_|\_\
+
+                                                                                                   
+
+                                                                                                  
+Submitted batch job 962653
+
+... Your simulation (t2d_gouttedo.cas) has been launched through the queue.
+
+   +> You need to wait for completion before re-collecting files using the option --merge
+
+My work is done
+```
+
+
 A directory will be created that includes the following:
 ```
 [blackbear@penobscot t2d_gouttedo.cas_2022-09-14-11h46min55s]$ ls -alrt
@@ -190,186 +322,3 @@ srun /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/out_t2d
 exit
 ```
 
-```
-[abol@katahdin gouttedo]$ telemac2d.py /home/abol/telemac/gouttedo/t2d_gouttedo.cas --nctile=2 --ncnode=3 --walltime=10:00 --queue=haswell --jobname=telemac-test
-
-
-
-
-
-Loading Options and Configurations
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-
-                _                                                        _       _               
-
-               | |                                                      (_)     (_)              
-
-  _   _  _ __  | | __ _ __    ___  __      __ _ __    _ __   ___ __   __ _  ___  _   ___   _ __  
-
- | | | || '_ \ | |/ /| '_ \  / _ \ \ \ /\ / /| '_ \  | '__| / _ \\ \ / /| |/ __|| | / _ \ | '_ \ 
-
- | |_| || | | ||   < | | | || (_) | \ V  V / | | | | | |   |  __/ \ V / | |\__ \| || (_) || | | |
-
-  \__,_||_| |_||_|\_\|_| |_| \___/   \_/\_/  |_| |_| |_|    \___|  \_/  |_||___/|_| \___/ |_| |_|
-
-                                                                                                 
-
-                                                                                                 
-
-... parsing configuration file: /opt/ohpc/pub/telemac/v7/configs/systel.cis-centos.cfg
-
-
-
-
-
-Running your CAS file for:
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-
-    +> configuration: cluster
-
-    +> parallel mode on the HPC queue, using mpiexec within the queue.
-
-    |  In that case, the file partitioning and assembly are done by the
-
-    |  python on the main node.
-
-    |  (the merge would have to be done manually)
-
-    |  The only difference with hydru is the presence of the key
-
-    |  hpc_cmdexec. Of course, you also need the key hpc_stdin.
-
-    +> root:          /opt/ohpc/pub/telemac/v7
-
-
-
-
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-
-
-
-... reading the main module dictionary
-
-
-
-... processing the main CAS file(s)
-
-    +> running in English
-
-
-
-... handling temporary directories
-
-
-
-... checking coupling between codes
-
-
-
-... checking parallelisation
-
-
-
-... first pass at copying all input files
-
-       copying:  t2d_gouttedo.f /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/t2dfort.f
-
-       copying:  geo_gouttedo.cli /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DCLI
-
-       copying:  geo_gouttedo.slf /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DGEO
-
-    re-copying:  /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DCAS
-
-       copying:  telemac2d.dico /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/T2DDICO
-
-                                                                               
-
-... checking the executable
-
-mpifort for MVAPICH2 version 2.2
-
-ifort: warning #10315: specifying -lm before files may supersede the Intel(R) math library and affect performance
-
-ifort version 17.0.1
-
-/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/bin/intel64/fortcom    -mGLOB_em64t=TRUE -mP1OPT_version=17.0-intel64 -mGLOB_diag_file=t2dfort.diag -mGLOB_long_size_64 -mGLOB_routine_pointer_size_64 -mGLOB_source_language=GLOB_SOURCE_LANGUAGE_F90 -mP2OPT_static_promotion -mP1OPT_print_version=FALSE -mCG_use_gas_got_workaround=F -mP2OPT_align_option_used=TRUE -mGLOB_gcc_version=830 "-mGLOB_options_string=-I/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/include -I/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/include -convert big_endian -lpthread -v -lm -o t2d_gouttedo -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -lmpifort -Wl,-rpath -Wl,/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -Wl,--enable-new-dtags -lmpi" -mGLOB_cxx_limited_range=FALSE -mCG_extend_parms=FALSE -mGLOB_compiler_bin_directory=/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/bin/intel64 -mGLOB_as_output_backup_file_name=/tmp/ifortKY2l8Was_.s -mGLOB_dashboard_use_source_name -mIPOPT_activate -mGLOB_product_id_code=0x22006d8f -mP3OPT_use_mspp_call_convention -mP2OPT_subs_out_of_bound=FALSE -mP2OPT_disam_type_based_disam=2 -mGLOB_ansi_alias -mPGOPTI_value_profile_use=T -mGLOB_opt_report_use_source_name -mP2OPT_il0_array_sections=TRUE -mGLOB_offload_mode=1 -mP2OPT_offload_unique_var_string=ifort1737642580wqVHKX -mP2OPT_hlo -mP2OPT_hpo_rtt_control=0 -mIPOPT_args_in_regs=0 -mP2OPT_disam_assume_nonstd_intent_in=FALSE -mGLOB_imf_mapping_library=/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/bin/intel64/libiml_attr.so -mPGOPTI_gen_threadsafe_level=0 -mIPOPT_link -mIPOPT_ipo_activate -mIPOPT_mo_activate -mIPOPT_source_files_list=/tmp/ifortslisldll71 -mIPOPT_mo_global_data -mIPOPT_link_script_file=/tmp/ifortscriptQGEOMF "-mIPOPT_cmdline_link="/lib/../lib64/crt1.o" "/lib/../lib64/crti.o" "/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtbegin.o" "--eh-frame-hdr" "--build-id" "-dynamic-linker" "/lib64/ld-linux-x86-64.so.2" "-m" "elf_x86_64" "-L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib" "-o" "t2d_gouttedo" "/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin/for_main.o" "-L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64/" "-L/lib/../lib64" "-L/lib/../lib64/" "-L/usr/lib/../lib64" "-L/usr/lib/../lib64/" "-L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64/" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64/" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64/" "-L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../" "-L/lib64" "-L/lib/" "-L/usr/lib64" "-L/usr/lib" "-lpthread" "-L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin" "-Bstatic" "-limf" "-Bdynamic" "-lm" "t2dfort.o" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/telemac2d/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/waqtel/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/tomawac/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/sisyphe/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/stbtel/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/ad/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/nestor/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/bief/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/hermes/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/parallel/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/damocles/homere_telemac2d.a" "/opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/special/homere_telemac2d.a" "/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/libmpich.so" "/opt/ohpc/pub/metis/5.1.0-intel/lib/libmetis.a" "-lmpifort" "-rpath" "/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib" "--enable-new-dtags" "-lmpi" "-Bdynamic" "-Bstatic" "-lifport" "-lifcoremt" "-limf" "-lsvml" "-Bdynamic" "-lm" "-Bstatic" "-lipgo" "-lirc" "-Bdynamic" "-lpthread" "-Bstatic" "-lsvml" "-Bdynamic" "-lc" "-lgcc" "-lgcc_s" "-Bstatic" "-lirc_s" "-Bdynamic" "-ldl" "-lc" "/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtend.o" "/lib/../lib64/crtn.o"" -mIPOPT_il_in_obj -mIPOPT_ipo_activate_warn=FALSE -mIPOPT_obj_output_file_name=/tmp/ipo_iforthSWC6b.o -mIPOPT_whole_archive_fixup_file_name=/tmp/ifortwarch5FvTbS -mGLOB_linker_version=2.27 -mGLOB_driver_tempfile_name=/tmp/iforttempfileCcoVSv -mP3OPT_asm_target=P3OPT_ASM_TARGET_GAS -mGLOB_async_unwind_tables=TRUE -mGLOB_obj_output_file=/tmp/ipo_iforthSWC6b.o -mGLOB_source_dialect=GLOB_SOURCE_DIALECT_NONE -mP1OPT_source_file_name=ipo_out.f -mP2OPT_symtab_type_copy=true t2dfort.o -mIPOPT_object_files=T -mIPOPT_assembly_files=/tmp/ifortalisvOFvrt -mIPOPT_generated_tempfiles=/tmp/ifortelisynAX66 -mIPOPT_embedded_object_base_name=/tmp/iforteobj5zPpMK -mIPOPT_cmdline_link_new_name=/tmp/ifortllisieqSro
-
-ld    /lib/../lib64/crt1.o /lib/../lib64/crti.o /opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtbegin.o --eh-frame-hdr --build-id -dynamic-linker /lib64/ld-linux-x86-64.so.2 -m elf_x86_64 -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -o t2d_gouttedo /opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin/for_main.o -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/tbb/lib/intel64/cc4.1.0_libc2.4_kernel2.6.16.21 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64 -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/ -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64 -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../../lib64/ -L/lib/../lib64 -L/lib/../lib64/ -L/usr/lib/../lib64 -L/usr/lib/../lib64/ -L/opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/ -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/mkl/lib/intel64/ -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64/ -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/ipp/lib/intel64/ -L/opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/../../../ -L/lib64 -L/lib/ -L/usr/lib64 -L/usr/lib -lpthread -L/opt/ohpc/pub/intel/parallel_studio_xe_2017/compilers_and_libraries_2017.1.132/linux/compiler/lib/intel64_lin -Bstatic -limf -Bdynamic -lm t2dfort.o /opt/ohpc/pub/telemac/v7/builds/cluster/lib/telemac2d/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/waqtel/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/tomawac/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/sisyphe/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/stbtel/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/ad/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/nestor/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/bief/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/hermes/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/parallel/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/damocles/homere_telemac2d.a /opt/ohpc/pub/telemac/v7/builds/cluster/lib/utils/special/homere_telemac2d.a /opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib/libmpich.so /opt/ohpc/pub/metis/5.1.0-intel/lib/libmetis.a -lmpifort -rpath /opt/ohpc/pub/mvapich2/2.2/intel-2017.1.132/lib --enable-new-dtags -lmpi -Bdynamic -Bstatic -lifport -lifcoremt -limf -lsvml -Bdynamic -lm -Bstatic -lipgo -lirc -Bdynamic -lpthread -Bstatic -lsvml -Bdynamic -lc -lgcc -lgcc_s -Bstatic -lirc_s -Bdynamic -ldl -lc /opt/ohpc/pub/compiler/gcc/8.3.0/lib/gcc/x86_64-pc-linux-gnu/8.3.0/crtend.o /lib/../lib64/crtn.o
-
-    created:  t2d_gouttedo
-
-    re-copying:  t2d_gouttedo /home/abol/telemac/gouttedo/t2d_gouttedo.cas_2022-09-14-11h46min55s/out_t2d_gouttedo
-
-
-
-... modifying run command to MPI instruction
-
-                                                                               
-
-... modifying run command to PARTEL instruction
-
-
-
-... partitioning base files (geo, conlim, sections, zones and weirs)
-
-    +>  /opt/ohpc/pub/telemac/v7/builds/cluster/bin/partel  < PARTEL.PAR >> partel_T2DGEO.log
-
-0
-
-
-
-... splitting / copying other input files
-
-
-
-... handling sortie file(s)
-
-
-
-
-
-Running your simulation(s) :
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-
-
-
-... modifying run command to HPC instruction
-
-  _          _                                ___       _            _                        _    
-
- | |        | |                              |__ \     | |          | |                      | |   
-
- | |_   ___ | |  ___  _ __ ___    __ _   ___    ) |  __| |  ______  | |_  _ __  _   _  _ __  | | __
-
- | __| / _ \| | / _ \| '_ ` _ \  / _` | / __|  / /  / _` | |______| | __|| '__|| | | || '_ \ | |/ /
-
- | |_ |  __/| ||  __/| | | | | || (_| || (__  / /_ | (_| |          | |_ | |   | |_| || | | ||   < 
-
-  \__| \___||_| \___||_| |_| |_| \__,_| \___||____| \__,_|           \__||_|    \__,_||_| |_||_|\_\
-
-                                                                                                   
-
-                                                                                                   
-
-Submitted batch job 962653
-
-... Your simulation (t2d_gouttedo.cas) has been launched through the queue.
-
-
-
-   +> You need to wait for completion before re-collecting files using the option --merge
-
-My work is done
-```
