@@ -32,3 +32,22 @@ From: nvcr.io/nvidia/tensorflow:22.07-tf2-py3
     echo "Done"
 ```
 In the above example, matplotlib what is being added to the container. You can add other things to the container using the **apt** command, other **pip** commands, and other ways too.
+
+Save the file and then run the following commands to actually create the new container. The end result will be a file with a ".simg" extension that is placed in your home directory. The process will start by SSHing to a system that has Nvidia GPUs. 
+```
+ssh grtx-1
+module load singularity
+export TMPDIR=$XDG_RUNTIME_DIR 
+singularity build --fakeroot $HOME/new_container.simg new_container.def
+```
+The third line sets up the TMPDIR variable for the singularity command to use. This is done for a couple of reasons but the biggest benefit is that the XDG_RUNTIME_DIR variable points to a tmpfs volume that gets created when you ssh to the grtx-1 system. This tmpfs volume is located in RAM so it is very fast. So, by setting TMPDIR to this directory in RAM, it will speed up the process of creating the container tremendously. 
+
+The singularity command runs the **build** subcommand to build the .simg file and it uses the .def file to know how to build it. The --fakeroot parameter is needed in order for regular, not-root, accounts to be able to build the container.
+
+Once the container has been created, you can use the container in a Slurm job with the following in your job submission script, where "my_python_script.py" is the name of your python script:
+```
+module load singularity
+singularity run --nv new_container.simg python my_python_script.py
+```
+
+
