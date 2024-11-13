@@ -107,7 +107,7 @@ hpc_stdin: #!/bin/bash -l
    module load telemac/v7 anaconda2
    <mpi_cmdexec>
    exit
-
+```
 The descriptions in --help for --ncnode and --nctile are backwards. That is, nctile refers to the number of nodes to allocate and --nctile refers to the number of tasks/cores per node to run. Keeping this in mind, a typical command to submit a job would be something like:
 
 `telemac2d.py t2d_gouttedo.cas --nctile=10 --ncnode=6 --walltime="10:00:00" --queue="haswell" --jobname="2d-test"`
