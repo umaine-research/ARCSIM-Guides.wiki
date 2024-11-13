@@ -75,7 +75,7 @@ sleep 240
 echo "... done"
 ```
 
-#SBATCH directive details for this tutorial can be found under SLURM basics. The main points of the script are:
+#SBATCH directive details for this tutorial can be found under [SLURM basics](https://github.com/umaine-research/ARCSIM-Guides/wiki/SLURM-Basics:-Running-Jobs). The main points of the script are:
 
 1. The job requires 8 CPU cores on two nodes. 
 1. The partition that the job runs in is called 'haswell'
