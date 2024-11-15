@@ -14,7 +14,7 @@ Your Home Directory for the Files app is the root directory of your HPC account 
 
 ```https://login1.acg.maine.edu```
 
-Log in with your UMS IT username and password, the same credentials you use to log in to your @maine.edu email account. If you need help with access, email [um.arcsim@maine.edu](mailto:um.arcsim@maine.edu). Once logged in, your HPC account username will be shown in the top right of the navigation bar.
+Log in with your UMS IT username and password, the same credentials you use to log in to your @maine.edu email account. If you need help with access, or need to create an account, go to the [ARCSIM Services Request Form](https://umaine.edu/arcsim/arcsim-services-request/). Once logged in, your HPC account username will be shown in the top right of the navigation bar.
 
 ![connect_penobscot1](https://github.com/user-attachments/assets/a1080fba-0f1b-48e7-b933-bf298919e038)
 
