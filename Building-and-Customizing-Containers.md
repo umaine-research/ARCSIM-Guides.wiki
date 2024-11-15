@@ -5,3 +5,71 @@ Containers offer a way to encapsulate a whole, sometimes complex, environment in
 # The Definition File
 
 A text file, called a Definition file, is used to describe what needs to be done in order to build the Apptainer container. Here is an example:
+
+```
+Bootstrap: docker                              # Start from a Docker container
+
+From: rocker/geospatial                        # Specify the starting container from Docker Hub
+
+
+
+%files                                         # Copy files from the host system into the container
+
+                                               # In this case,                                                                     
+
+	/opt/ohpc/pub/JAGS/gnu8-4.3.0 /opt/ohpc/pub/JAGS/gnu8-4.3.0
+
+
+
+%environment
+
+	export PATH=/opt/ohpc/pub/JAGS/gnu8-4.3.0/bin:$PATH
+
+	export LD_LIBRARY_PATH=/opt/ohpc/pub/JAGS/gnu8-4.3.0/lib
+
+	export INCLUDE=/opt/ohpc/pub/JAGS/gnu8-4.3.0/include
+
+	export MANPATH=/opt/ohpc/pub/JAGS/gnu8-4.3.0/man
+
+
+
+%post
+
+	export PATH=/opt/ohpc/pub/JAGS/gnu8-4.3.0/bin:$PATH
+
+	export LD_LIBRARY_PATH=/opt/ohpc/pub/JAGS/gnu8-4.3.0/lib
+
+	export INCLUDE=/opt/ohpc/pub/JAGS/gnu8-4.3.0/include
+
+	export MANPATH=/opt/ohpc/pub/JAGS/gnu8-4.3.0/man
+
+	
+
+	R --vanilla -e 'install.packages("rjags", repos="http://cran.us.r-project.org")'
+
+	R --vanilla -e 'install.packages("landscapemetrics", repos="http://cran.us.r-project.org")'
+
+	R --vanilla -e 'install.packages("dismo", repos="http://cran.us.r-project.org")'
+
+	R --vanilla -e 'install.packages("randomForest", repos="http://cran.us.r-project.org")'
+
+	R --vanilla -e 'install.packages("kernlab", repos="http://cran.us.r-project.org")'
+
+	R --vanilla -e 'install.packages("tidyverse", repos="http://cran.us.r-project.org")'
+
+	R --vanilla -e 'install.packages("jagsUI", repos="http://cran.us.r-project.org")'
+
+
+
+# %runscript
+
+#	R $@
+
+
+
+%help
+
+	This container is the R rocker/geospatial container with the addition of the 
+
+	landscapemetrics R package. 
+```
