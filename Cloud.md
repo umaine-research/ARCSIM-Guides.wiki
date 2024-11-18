@@ -20,24 +20,24 @@ Virtual machines allow you to design custom-built machines (servers), or take co
 
 * Support Provided. In Person, on the Phone & Online.
 
-Virtual Machine Use Cases
+# Virtual Machine Use Cases
 
-Rapid deployment
+* Rapid deployment
 
-Grad student daily use
+* Grad student daily use
 
-Archivable
+* Archivable
 
-Immune to hardware failure
+* Immune to hardware failure
 
-Hosting Custom Services
+* Hosting Custom Services
 
-Collaboration
+* Collaboration
 
-Class/laboratory support
+* Class/laboratory support
 
-Free up your desktop or laptop
+* Free up your desktop or laptop
 
-Data Processing
+* Data Processing
 
-Data Storage
+* Data Storage
