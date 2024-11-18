@@ -8,7 +8,7 @@ Virtual machines allow you to design custom-built machines (servers), or take co
 
 * Secure, backed up, safe from hardware failures.
 
-* * Software as a service (SaaS)
+** Software as a service (SaaS)
 
 * Matlab, R, NetLogo, & other packages.
 
