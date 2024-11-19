@@ -32,4 +32,33 @@ To disable fail2ban from automatically starting at boot, run
 
 `sudo systemctl disable fail2ban`
 
+# UFW Configuration
+
+| Port            | Description         |
+| --------------- |:------------------- |
+| 22              | SSH                 |           
+| 80              | HTTP                |
+| 443             | HTTPS               |
+| 3389            | RDP                 |
+
+The default configuration only opens ports 22, 80, 443, and 3389 for SSH, HTTP, HTTPS, and RDP respectively.  To add additional rules, use the following syntax by specifying either a service name for common services or the port number.  Below is an example of allowing web traffic on port 80 using both methods.
+
+`sudo ufw allow http`
+
+OR
+
+`sudo ufw allow 80`
+
+To disable ufw, run
+
+`sudo ufw disable`
+
+To re-enable ufw, run
+
+`sudo ufw enable`
+
+More common configuration examples can be found at the link below and the ufw man page shows the full range of available command line options.
+
+Common UFW Configuration Examples: [https://www.digitalocean.com/community/tutorials/ufw-essentials-common-firewall-rules-and-commands](https://www.digitalocean.com/community/tutorials/ufw-essentials-common-firewall-rules-and-commands)
+
 
