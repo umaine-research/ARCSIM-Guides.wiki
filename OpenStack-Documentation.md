@@ -20,3 +20,16 @@ The default configuration applies only to SSH connections and exempts subnets co
 | 10.98.0.0/16    | Remote Access VPN                                   |
 
 
+To add additional IP addresses to the ignore list, edit the line starting with ignoreip and append your desired IP address or subnet.  The default ignoreip line is shown below for reference.
+
+`ignoreip = 130.111.0.0/16 141.114.0.0/16 10.96.0.0/16 10.98.0.0/16`
+
+To stop fail2ban, run
+
+`sudo systemctl stop fail2ban`
+
+To disable fail2ban from automatically starting at boot, run
+
+`sudo systemctl disable fail2ban`
+
+
