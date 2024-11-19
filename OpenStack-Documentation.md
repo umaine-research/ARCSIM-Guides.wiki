@@ -12,4 +12,11 @@ Last Updated
 
 The default configuration applies only to SSH connections and exempts subnets controlled by the University to help avoid accidentally getting locked out of a VM.  The default ban time is ten minutes after five attempts.  The configuration is handled by /etc/fail2ban/jail.local and all configuration changes should be made to this file so they don’t get overwritten during updates.
 
+| Subnet          | Notes                                               |
+| --------------- |:-------------------                                 |
+| 130.111.0.0/16  | Static physical IP address on campus                |
+| 140.111.0.0/16  | Dynamic IP address from tempest wireless on campus  |
+| 10.96.0.0/16    | Administration VPN                                  |
+| 10.98.0.0/16    | Remote Access VPN                                   |
+
 
