@@ -61,4 +61,12 @@ More common configuration examples can be found at the link below and the ufw ma
 
 Common UFW Configuration Examples: [https://www.digitalocean.com/community/tutorials/ufw-essentials-common-firewall-rules-and-commands](https://www.digitalocean.com/community/tutorials/ufw-essentials-common-firewall-rules-and-commands)
 
+# Accessing OpenStack
+
+The Rocky OpenStack cloud can be accessed at [cloud.acg.maine.edu](http://cloud.acg.maine.edu/).  You should have received an email with your specific account information.  It is strongly recommended that you change your password the first time you access the cloud.
+
+# Changing Your Password
+
+This can be done after logging in by clicking on your user name in the top right hand corner of the screen and selecting Settings.  This will take you to the settings screen.  On the left hand side of the screen you will see a link to Change Password.
+
 
