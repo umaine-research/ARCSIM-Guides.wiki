@@ -69,4 +69,6 @@ The Rocky OpenStack cloud can be accessed at [cloud.acg.maine.edu](http://cloud.
 
 This can be done after logging in by clicking on your user name in the top right hand corner of the screen and selecting Settings.  This will take you to the settings screen.  On the left hand side of the screen you will see a link to Change Password.
 
+![openstack1](https://github.com/user-attachments/assets/093373be-9f3d-4438-9f9e-9cddf05f2e92)
 
+![openstack2](https://github.com/user-attachments/assets/435df5fd-f969-4f0f-b529-f97483800c15)
