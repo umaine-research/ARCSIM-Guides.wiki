@@ -141,6 +141,32 @@ To edit the security groups for a running instance go to the Project -> Compute 
 
 ![openstack9](https://github.com/user-attachments/assets/2fa773ce-5ed1-4c25-b770-78e796ae83c4)
 
+# Launching VMs
 
+The first step to launching a VM is to select a image to launch from.  In order to take advantage of copy-on-write and make instances quick to launch and snapshot, VMs should be launched from volumes.  If you’re using the Ubuntu 16.04 Server or CentOS 7 Server images, you’re advised to setup an [SSH](https://docs.google.com/document/d/1IZP5735kb5-YVL7zzQ8Xj8c8s6QZ6YBn22y1SI9XRqQ/edit#heading=h.ev7ji0qfo75y) key, but the default credentials for the provided Ubuntu and CentOS images are Default User: acguser, Default PW: acgrocks and you will be forced to change the password on the first login.  
 
+## Access Via SSH with Key Pairs
 
+When using an SSH key pair to access your VM, you’ll need to make sure to allocate a floating IP to the instance and to specify the key file, also called the identity file, in the ssh command using the -i option as shown below.
+
+`ssh <user>@<hostname_or_ip> -i <path_to_private_key>`
+
+It is strongly recommended that after launching a new VM that you setup and configure a separate user so that in the case of restoring from a snapshot you don’t lose access to the account when the password is automatically changed.  ARCSIM provides a number of additional scripts in a git repository at [https://github.com/UMaineACG/ACG-Package-Suite](https://github.com/UMaineACG/ACG-Package-Suite) that can be used to install and configure your VM.  If you’re running one of the provided Ubuntu or CentOS 7 images, the repository has already been installed and the scripts are in your PATH at /usr/local/bin/ACG-Package-Suite/ubuntu/.  You’ll find a number of install_ named scripts that can be used to install various packages.
+
+## Access Via OpenStack Console
+
+OpenStack offers a limited console access to VMs that can be accessed by clicking on an instance name on the ‘Instances’ page and selecting the ‘Console’ tab.  If you’re having trouble interacting with the console on this screen, click on the ‘Click here to show only console’ link at the top.  Console access is often slow, but is useful in the event that network access is unavailable to help diagnose and fix issues.  The primary method of accessing a VM should not be via the console, but through a network protocol such as SSH, RDP, or VNC.
+
+## Details
+
+Instance Name:
+* Name of the instance to be launched
+  * Also used as the hostname but will truncate at the first invalid character
+* Description
+  * Description of the VM
+* Availability Zone
+  * Leave this at it’s default
+* Count
+  * The number of instances to be created.  If launching multiple VM simultaneously, please configure a snapshot to use as the source to reduce load and improve performance.
+
+![openstack10](https://github.com/user-attachments/assets/a0b3ced2-ce3d-443e-8f48-4da2893d2302)
