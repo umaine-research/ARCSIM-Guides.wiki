@@ -170,3 +170,23 @@ Instance Name:
   * The number of instances to be created.  If launching multiple VM simultaneously, please configure a snapshot to use as the source to reduce load and improve performance.
 
 ![openstack10](https://github.com/user-attachments/assets/a0b3ced2-ce3d-443e-8f48-4da2893d2302)
+
+## Source
+
+* Select Boot Source
+  * Image
+    * Use this option to launch an instance from one of the provided ARCSIM images.
+  * Image Snapshot
+    * Use this option when launching multiple instances simultaneously.  
+  * Volume
+  * Volume Snapshot
+* Volume Size (GB)
+  * The size of the volume to create from the Image.  The default size is 80GB for all flavors.
+* Create New Volume
+  * Only available when launching from an image or image snapshot
+* Delete Volume on Instance Delete
+  * It’s generally a good idea to select this if the VM is expected to be transient.  Use this option when launching multiple instances simultaneously to avoid manual volume cleanup.
+
+![openstack11](https://github.com/user-attachments/assets/100c9257-8401-4abe-a042-9fa69abe7ad4)
+
+
