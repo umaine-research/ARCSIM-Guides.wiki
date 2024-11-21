@@ -238,3 +238,50 @@ Allows you to pass data into the VM upon creation.  There are two options, file 
 > [!CAUTION]
 > Do not add scheduler hints as it will likely cause VM launch failure.
 
+# Backups and Snapshots
+
+It’s useful to have a full backup of a VM in a variety of circumstances.  OpenStack has the ability to create snapshots of a VM that can be used to spin up a new copy of the VM in the event of an issue.  On the **Instances** page there is a drop down on the right side of the screen.  The default option for a running VM is **Create Snapshot**.  Press that button and it will open a screen where you can supply a snapshot name.  
+
+The snapshots are listed in the **Images** page and will show a size of 0 instead of the actual disk size.  This is due to the fact that the image is simply a wrapper for the volume.  You can verify this on the **Volumes** page under the **Volume Snapshots** tab.  This will list the volumes associated with the underlying snapshots.  When spinning up a new VM from a snapshot, use the **Boot from volume snapshot** option and select the appropriate volume snapshot.  This will fill in the correct value for the size based on the actual size of the volume.
+
+# Moving VMs Between Projects
+
+Sometimes a VM needs to be moved to a new project.  While the VM itself can’t be directly moved to another project, a volume snapshot can be utilized to create an identical copy of the root volume of the VM and a Volume Transfer can be initiated.  Under the **Volumes** tab on the **Volumes** page, each volume in the **Available** state has a drop down menu with an option titled **Create Transfer** as shown below.
+
+![openstack16](https://github.com/user-attachments/assets/a73c790b-8dc2-4217-8be8-7cefb643c59a)
+
+Once clicked, it will bring up a dialog where the transfer can be given a name.  It’s useful to pick a meaningful name for the transfer in the event you require assistance.
+
+![openstack17](https://github.com/user-attachments/assets/9c43e204-d78b-4357-8cb4-1ef131335dc6)
+
+Once the name has been specified, the transfer will be created and the following screen will be shown.
+
+![openstack18](https://github.com/user-attachments/assets/2cd95e27-0994-4b56-ab53-cdff52e3225b)
+
+> [!IMPORTANT]
+> Make sure to note both the Transfer ID and Authentication Key as both will be required to complete the volume transfer process and CAN NOT be retrieved after the initial creation of the transfer.
+
+With the Transfer ID and Authentication Key in hand, go to the secondary project that you wish to transfer the volume to and on the **Volumes** tab of the **Volumes** page you’ll see three buttons in the top right corner. The middle button is **Accept Transfer** and when clicked will bring up the following dialog where the Transfer ID and Authentication Key can be entered.
+
+![openstack19](https://github.com/user-attachments/assets/66898291-4a10-439c-9d05-03bf7228dfed)
+
+Once the Transfer ID and Authentication Key have been entered and the **Accept Volume Transfer** button has been clicked, the transfer will complete and the volume will now be located in the new project.  At this point it's a good idea to create a new snapshot of the volume so that additional copies can be spun up in the future.
+
+# Uploading Images
+
+Each user has access to the public images.  Only admin accounts can upload public images and there is a checkbox for it in the GUI.  Regular users can only upload private images, which are only available in the current project.  Images can be uploaded in a number of formats, qcow2 being the most common.  If the image you want is in AMI format, an administrator will have to upload it for you as AMI images are a special case.  RAW format images are the largest in terms of filesize, but will take the least amount of time to launch from because the file system utilizes copy-on-write.
+
+* Name:  Name of the Image
+* Description:  Description of the image. Leave blank due to a bug causing issues with images with descriptions.
+* Image Source:  Select location of image (url or file)
+  * Options:  Image Location, Image File
+* Format:  The format of the selected image.
+  * Options:  AKI, ARI, AMI, ISO, OVA, QCOW2, Raw, VDI, VHD, VMDK
+* Architecture: Leave this blank.
+* Minimum Disk (GB):  Minimum size of disk (relates to what flavors can be used)
+  * Our flavors come with either 40GB or 80GB disks.  Set this value to 20GB unless you have a good reason not to.
+* Minimum RAM (MB):  Minimum amount of RAM (relates to what flavors can be used)
+  * Our flavors range in amount of RAM with the minimum being 1GB.  Set this value to 512MB unless you have a good reason not to.
+
+![openstack20](https://github.com/user-attachments/assets/1a30fd49-f914-4362-86e4-091f4a2c6c88)
+
