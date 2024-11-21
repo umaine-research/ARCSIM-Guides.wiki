@@ -79,4 +79,42 @@ This can be done after logging in by clicking on your user name in the top right
 
 Many images use cloud-init to set an ssh key for a specific user when a new instance is launched.  For many cloud images password login via SSH is disabled by default, which means that supplying a working key is required to login the first time.  If you are using your own images, as opposed to the stock images that ARCSIM supplies, you’ll likely need to have an SSH key setup in order to login to your VM.  OpenStack allows you to upload a previously created SSH key or can generate new ones.  SSH Keys are uploaded and generated on the left hand side under Project > Compute > Key Pairs
 
+![openstack3](https://github.com/user-attachments/assets/f8132a69-9bb3-4cc8-bc4a-272885fb1dcf)
+
+### Generating SSH Keys
+
+In order to use a previously created SSH key, the key needs to be imported into OpenStack so that it can be injected into the instance when a new VM is launched.  Before the key can be imported, it needs to be generated.  If you already have a key you can skip directly to the import step.  If not, follow the instructions below to generate a key pair.  Depending on your operating system, you will need to use one of two tools to generate an SSH key pair.  
+
+### Mac and Linux
+
+For Mac and Linux users, the ssh-keygen command can be used.  In most instances this will already be available on your system and can be run from the command line.  Use the following command to generate the keypair.
+
+`ssh-keygen -t rsa -b 4096 -f cloud.key`
+
+This command will generate a keypair called cloud.key and cloud.key.pub that contain the private and public keys respectively.  You can specify the size of the key pair as well by using the -b option shown below.
+
+`ssh-keygen -t rsa -b 4096 -f cloud.key`
+
+The default is often 3072 and that is usually sufficient.  If you decide to specify the key length, you should use a power of 2 such as 4096.  The private key should not be shared with anyone and needs to be kept secure.  The cloud.key.pub file will be used to upload your key to OpenStack. 
+
+### Windows
+
+For Windows users, you will need to download a separate program, PuTTYgen.  You can find this program on the download page from [www.putty.org](http://www.putty.org/).  If you’ll be accessing the VM from Windows, you’ll probably also want to install PuTTY to use as an SSH client.
+
+[Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-use-ssh-keys-with-putty-on-digitalocean-droplets-windows-users) has a good write up about generating SSH keys using PuTTYgen.  The relevant section is named “Create an SSH Key Pair” and is located near the top of the page.
+
+### OpenStack
+
+Alternatively you can use OpenStack to generate a keypair from the Key Pairs menu by clicking on the Create Key Pair button on the right side of the screen.  Doing so will bring up the menu shown below where you’ll pick a name for the Key Pair. When you click Create Key Pair button from the menu it will begin the download of the .pem file, in this case called test-key.pem.  This contains the private key that you’ll use.
+
+![openstack4](https://github.com/user-attachments/assets/aa111a73-b885-42a4-9d09-1e0daa95e33e)
+
+### Importing SSH Keys
+
+Going to the Key Pairs tab, click on the Import Key Pair button on the right side of the screen. This will bring up the menu shown below. Pick a name for your key pair that will help you distinguish and remember which one you’re using and then paste the entire contents of the cloud.key.pub file into the Public Key text box.
+
+![openstack5](https://github.com/user-attachments/assets/aaf3a42d-08de-4cfc-8b32-8f4492b2bcdf)
+
+
+
 
