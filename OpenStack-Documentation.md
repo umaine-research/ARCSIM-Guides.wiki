@@ -189,4 +189,52 @@ Instance Name:
 
 ![openstack11](https://github.com/user-attachments/assets/100c9257-8401-4abe-a042-9fa69abe7ad4)
 
+## Flavor
+
+* Name
+  * Flavor name, ease way to reference the configuration
+* VCPUS
+  * Number of virtual CPUs
+* RAM
+  * Amount of RAM
+* Total Disk
+* Root Disk
+  * The size of the disk the root disk volume
+* Ephemeral Disk
+* Public
+  * Is it a public or private image
+
+![openstack12](https://github.com/user-attachments/assets/ed264aaf-20c9-41f4-857b-59fbf7050501)
+
+## Networks
+
+If the project only has a single network then it should automatically be selected.  Just make sure a network has been selected.
+
+![openstack13](https://github.com/user-attachments/assets/dc1fb372-3a4a-481f-b8fa-2b2db1d25592)
+
+## Security Groups
+
+Make sure to add any required security groups.  For more information about creating security groups, see [Security Groups](https://docs.google.com/document/d/1IZP5735kb5-YVL7zzQ8Xj8c8s6QZ6YBn22y1SI9XRqQ/edit#heading=h.8w0on2rrqcg0).
+
+## Key Pair
+
+If you already have a key, you can import the public key file or create a new key through the web interface.  For more information about creating and using keypairs, see [SSH Keys](https://docs.google.com/document/d/1IZP5735kb5-YVL7zzQ8Xj8c8s6QZ6YBn22y1SI9XRqQ/edit#heading=h.ev7ji0qfo75y).
+
+* Name
+  * Name of the key pair
+* Fingerprint
+  * Key pair cryptographic fingerprint
+
+![openstack14](https://github.com/user-attachments/assets/4d01fee6-2ba4-455b-9d35-682d1347095a)
+
+## Configuration
+
+Allows you to pass data into the VM upon creation.  There are two options, file upload and customization script direct input.  The direct input option gives you a text input that will run as a script while the file upload option allows you to pass in a file.  The commands will be run as the root user and the script should begin with an appropriate [shebang](https://en.wikipedia.org/wiki/Shebang_(Unix)).  Leave the disk partitioning to Automatic unless you know what you’re doing.
+
+![openstack15](https://github.com/user-attachments/assets/97ff2dab-d0e0-4177-bc0c-4e35ba36b36c)
+
+## Scheduler Hints
+
+> [!CAUTION]
+> Do not add scheduler hints as it will likely cause VM launch failure.
 
