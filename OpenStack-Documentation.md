@@ -72,3 +72,11 @@ This can be done after logging in by clicking on your user name in the top right
 ![openstack1](https://github.com/user-attachments/assets/093373be-9f3d-4438-9f9e-9cddf05f2e92)
 
 ![openstack2](https://github.com/user-attachments/assets/435df5fd-f969-4f0f-b529-f97483800c15)
+
+# Access and Security
+
+## SSH Keys
+
+Many images use cloud-init to set an ssh key for a specific user when a new instance is launched.  For many cloud images password login via SSH is disabled by default, which means that supplying a working key is required to login the first time.  If you are using your own images, as opposed to the stock images that ARCSIM supplies, you’ll likely need to have an SSH key setup in order to login to your VM.  OpenStack allows you to upload a previously created SSH key or can generate new ones.  SSH Keys are uploaded and generated on the left hand side under Project > Compute > Key Pairs
+
+
