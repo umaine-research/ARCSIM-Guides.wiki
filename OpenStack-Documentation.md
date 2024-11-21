@@ -115,6 +115,32 @@ Going to the Key Pairs tab, click on the Import Key Pair button on the right sid
 
 ![openstack5](https://github.com/user-attachments/assets/aaf3a42d-08de-4cfc-8b32-8f4492b2bcdf)
 
+## Floating IPs
+
+In order to access a VM from the outside world, a floating IP is required.  Floating IPs are allocated from a pool and are associated with a project until manually released.  Use the dropdown menu on the Instances tab under Compute on the left hand side of the screen to associate a floating IP with a VM.  If the project doesn’t have any available floating IPs, a new one can be associated with the project from the same location by clicking on the (+) sign.
+
+![openstack6](https://github.com/user-attachments/assets/243d1dfb-4fa6-445a-8ea1-aee876d32a31)
+
+## Default Domains and DNS Records
+
+There are default DNS records for the floating IPs that take the form acg-floating-<floating-ip-address>.acg.maine.edu where <floating-ip-address> is the floating IP address associated with the VM with the periods replaced with dashes.  For example, if a VM has the floating IP 204.197.4.254 associated with it, the domain would be acg-floating-204-197-4-254.acg.maine.edu.  These can be useful for accessing VMs or for use with a service like LetsEncrypt to get valid SSL certificates.  The ACG-Package-Suite also has a script, install_letsencrypt.sh, that spins up a docker container that sets up an SSL certificate for a VM provided there’s already a floating IP attached and ports 80 and 443 are open.
+
+## Security Groups
+
+Security groups and rules are a firewall that you will need to open ports on in order to have outside access to your VM.  The Security Groups tab on the left hand side of the screen under Network gives access to the Security Groups tab.  
+
+![openstack7](https://github.com/user-attachments/assets/d7e75fe2-e11d-4f88-8ea6-83cbd4f4f2b9)
+
+Each security group can have multiple rules.  All rules for a security group are implemented when a security group is associated with a VM.  By default, the default security group has egress rules to allow all traffic out, but no ingress rules.  It’s a good idea to keep as little in the default group as possible and use other groups to allow access.  Creating rules for common protocols, such as SSH or RDP is as simple as selecting them from the dropdown menu.  Generic TCP, UDP, and ICMP rules can also be added by specifying the port.
+
+![openstack8](https://github.com/user-attachments/assets/76b44e19-06b6-4ac0-a4ec-9ea01a558690)
+
+When selecting the Remote option use CIDR instead of Security Group as this will open the port(s) for a single IP or IP range.
+
+To edit the security groups for a running instance go to the Project -> Compute -> Instances tab on the left hand side of the screen and using the dropdown menu on the instance on the right side select Edit Security Groups.  This opens the window shown below where the available security groups are shown on the left and the security groups associated with the instance are shown on the right.  Click the + button on a security group to associate it with the instance and the - button to remove it.
+
+![openstack9](https://github.com/user-attachments/assets/2fa773ce-5ed1-4c25-b770-78e796ae83c4)
+
 
 
 
