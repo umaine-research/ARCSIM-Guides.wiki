@@ -1,6 +1,6 @@
 # Introduction - Apptainer
 
-Containers offer a way to encapsulate a whole, sometimes complex, environment into a single file. It also allows software that was built in one environment to be able to be run in another environment. Probably the most widely known container system is Docker. Unfortunately, Docker poses security problems in HPC environments and Singularity (now called Apptainer) was created to address those issues. The ARCSIM clusters use Singularity/Apptainer and thankfully, it was designed to be able to run Docker containers. So, there is a large set of pre-existing containers that can be run. However, sometimes a container does not have all of what you need. For instance, a TensorFlow container might not have all of the Python packages installed. This page will show you how to create a container from an existing container and add packages into it.
+Containers offer a way to encapsulate a whole, sometimes complex, environment into a single file. It also allows software that was built in one environment to be able to be run in another environment. Probably the most widely known container system is Docker. Docker poses security problems in HPC environments so Apptainer (formerly Singularity) was created to address those issues. The ARCSIM clusters use Singularity/Apptainer and thankfully, it was designed to be able to run Docker containers. So, there is a large set of pre-existing containers that can be run. However, sometimes a container does not have everything you need. For instance, a TensorFlow container might not have all of the Python packages installed. This page will show you how to create a new container from an existing container and add packages into it.
 
 # The Definition File
 
@@ -81,19 +81,19 @@ In the above example, matplotlib what is being added to the container. You can a
 
 Save the file and then run the following commands to actually create the new container. The end result will be a file with a ".simg" extension that is placed in your home directory. The process will start by SSHing to a system that has Nvidia GPUs. 
 ```
-ssh grtx-1
-module load singularity
+ssh node-g103
+module load apptainer
 export TMPDIR=$XDG_RUNTIME_DIR 
-singularity build --fakeroot $HOME/new_container.simg new_container.def
+apptainer build --fakeroot $HOME/new_container.sif new_container.def
 ```
-The third line sets up the TMPDIR variable for the singularity command to use. This is done for a couple of reasons but the biggest benefit is that the XDG_RUNTIME_DIR variable points to a tmpfs volume that gets created when you ssh to the grtx-1 system. This tmpfs volume is located in RAM so it is very fast. So, by setting TMPDIR to this directory in RAM, it will speed up the process of creating the container tremendously. 
+The third line sets up the TMPDIR variable for the apptainer command to use. This is done for a couple of reasons but the biggest benefit is that the XDG_RUNTIME_DIR variable points to a tmpfs volume that gets created when you ssh to the node-g103 system. This tmpfs volume is located in RAM so it is very fast. So, by setting TMPDIR to this directory in RAM, it will speed up the process of creating the container tremendously. 
 
-The singularity command runs the **build** subcommand to build the .simg file and it uses the .def file to know how to build it. The --fakeroot parameter is needed in order for regular, not-root, accounts to be able to build the container.
+The singularity command runs the **build** subcommand to build the .sif file and it uses the .def file to know how to build it. The --fakeroot parameter is needed in order for regular, not-root, accounts to be able to build the container.
 
 Once the container has been created, you can use the container in a Slurm job with the following in your job submission script, where "my_python_script.py" is the name of your python script:
 ```
-module load singularity
-singularity run --nv new_container.simg python my_python_script.py
+module load apptainer
+apptainer run --nv new_container.sif python my_python_script.py
 ```
 
 
