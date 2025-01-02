@@ -1,5 +1,7 @@
 # Introduction
 
+First, make sure you have [OpenStack Access](https://github.com/umaine-research/ARCSIM-Guides/wiki/Virtual-Machines-%E2%80%90-OpenStack-Portal-Access).
+
 This documentation serves as a configuration guide for ARCSIM's OpenStack portal. Use this guide to set up your account to your specifications.
 
 Last Updated
