@@ -6,7 +6,7 @@ These pages are intended to provide detailed technical support and documentation
 
 Sections include information about Connections, Software, Slurm, Python, and Job Submissions.
 
-
+By using these services you agree to the [ARCSIM HPC Acceptable Use Policy](https://umaine.edu/arcsim/acceptable-use-policy/). 
 
 
 
