@@ -145,7 +145,16 @@ To edit the security groups for a running instance go to the Project -> Compute 
 
 # Launching VMs
 
-The first step to launching a VM is to select a image to launch from.  In order to take advantage of copy-on-write and make instances quick to launch and snapshot, VMs should be launched from volumes.  If you’re using the Ubuntu 16.04 Server or CentOS 7 Server images, you’re advised to setup an [SSH](https://docs.google.com/document/d/1IZP5735kb5-YVL7zzQ8Xj8c8s6QZ6YBn22y1SI9XRqQ/edit#heading=h.ev7ji0qfo75y) key, but the default credentials for the provided Ubuntu and CentOS images are Default User: acguser, Default PW: acgrocks and you will be forced to change the password on the first login.  
+The first step to launching a VM is to select a image to launch from.  In order to take advantage of copy-on-write and make instances quick to launch and snapshot, VMs should be launched from volumes.  If you’re using the provided Ubuntu images, you’re advised to setup an [SSH](https://docs.google.com/document/d/1IZP5735kb5-YVL7zzQ8Xj8c8s6QZ6YBn22y1SI9XRqQ/edit#heading=h.ev7ji0qfo75y) key.  
+
+## Default Credentials
+
+The default credentials for the provided Ubuntu images are 
+
+Default User: acguser
+Default PW: acgrocks 
+
+The password is set expired and you will be forced to change it upon first login.  
 
 ## Access Via SSH with Key Pairs
 
