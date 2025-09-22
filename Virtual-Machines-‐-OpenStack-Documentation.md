@@ -151,7 +151,7 @@ The first step to launching a VM is to select a image to launch from.  In order 
 
 The default credentials for the provided Ubuntu images are 
 
-Default User: acguser
+Default User: acguser 
 Default PW: acgrocks 
 
 The password is set expired and you will be forced to change it upon first login.  
