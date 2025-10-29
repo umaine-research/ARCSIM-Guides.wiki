@@ -49,7 +49,7 @@ Programs you run from the desktop are on a compute node and use the resources re
 
 # Ending a Desktop Session
 
-NOTE: You must cancel/close the job from within the browser interface. If you close the browser window without cancelling the job it will continue to run until it times out.
+NOTE: You must cancel the job from within the browser interface. If you close the browser window without cancelling the job it will continue to run until it times out.
 
 # Using Interactive Apps: RStudio, MATLAB, Jupyter Notebook
 
