@@ -47,6 +47,10 @@ The session will appear as a regular Linux MATE desktop within a browser tab, an
 
 Programs you run from the desktop are on a compute node and use the resources requested when you started the desktop session job. When you open a Terminal, it will be running on the compute node. If you're using the desktop session to submit jobs, in most cases you will want to ssh to the login node (login1) and call sbatch from there, to avoid confusing slurm by submitting jobs from within a job. 
 
+# Ending a Desktop Session
+
+NOTE: You must cancel/close the job from within the browser interface. If you close the browser window without cancelling the job it will continue to run until it times out.
+
 # Using Interactive Apps: RStudio, MATLAB, Jupyter Notebook
 
 Open OnDemand provides specific interactive apps for working with RStudio, MATLAB and Jupyter. Launching one of these apps is similar to starting a desktop session, select Interactive Apps | RStudio or MATLAB/Jupyter and start a job with appropriate resources (time, cores, memory). The session will persist until you cancel it from Open OnDemand or quit the app (e.g., File | Quit Session in RStudio). 
