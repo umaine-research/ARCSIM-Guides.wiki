@@ -28,6 +28,17 @@ srun program param1 ...
 
 This would be for (for example) an MPI job running with 8 processes.
 
+# Using Slurm with Multiple Accounts
+If you are a user that is running jobs on multiple accounts, and need to know what the default account is in your SLURM environmental variables, you can run:
+
+`env | grep SLURM`
+
+To override the current account variable with a different one you can add:
+
+`#SBATCH --account=account_name`
+
+This will associate the job with a specific account.
+
 # Useful SLURM Commands
 
 **sbatch:** Command to submit a job:
