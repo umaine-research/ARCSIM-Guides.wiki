@@ -8,6 +8,14 @@ HPC systems are visible from within the UMS networking system, but they are fire
 
 and you can login to it with your maine.edu credentials (what you use for your email and other services).
 
+## External Collaborators
+
+External collaborators require a sponsored Person of Interest (POI) account to access Penobscot. The sponsoring UMS researcher must initiate the request and explain why access is needed.
+
+The sponsor should complete the [Person of Interest form](https://umaine.edu/research/resource/person-of-interest/) and submit it to HR/Payroll following the instructions on page 2 of the form.
+
+Once the UMS account is active, contact ARCSIM through the [ARCSIM Services Request Form](https://umaine.edu/arcsim/arcsim-services-request/) to arrange individual HPC access and the appropriate project billing. Off-campus access through either Open OnDemand or SSH also requires access to the UMS VPN.
+
 # Connecting and Logging In
 To access the OnDemand portal, open your web browser and point it to the address below.
 Your Home Directory for the Files app is the root directory of your HPC account storage, i.e., where you are when you first log in to Katahdin or Penobscot/Login1 via SSH. 
